@@ -151,7 +151,7 @@
   <div class="container" data-reveal>
     <p class="eyebrow gold">Treatment record</p>
     <h2 class="h2">누적 치료 기록으로 보는 연결한의원의 진료 경험</h2>
-    <div class="stats stats-3">
+    <div class="stats stats-2">
       {% for r in record["items"] %}
       <div class="stat">
         <div class="num">{% if r.value is not none %}<span data-count="{{ r.value }}">{{ "{:,}".format(r.value) }}</span>{{ r.unit }}{% else %}<span class="pending">집계 중</span>{% endif %}</div>
