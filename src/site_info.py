@@ -17,6 +17,8 @@ SITE = {
     "landmark": "부영6단지 정문 건너편 · 부민빌딩 3층",
     "phone": "043-715-3688",
     "phone_tel": "0437153688",
+    "representative": "김현교",
+    "business_registration_number": "675-23-02553",
     "hours": [
         {"label": "평일 (월~금)", "time": "09:30 – 20:00", "sub": "점심시간 13:00 – 14:00"},
         {"label": "토·일·공휴일", "time": "09:30 – 15:00", "sub": "점심시간 없이 진료"},
