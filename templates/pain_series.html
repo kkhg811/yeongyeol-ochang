@@ -77,7 +77,7 @@
       </div>
     </section>
     <section class="pain-check" aria-labelledby="hub-check-title"><p class="pain-section-label">첫 상담 준비</p><h2 id="hub-check-title">같은 동작, 같은 기준으로 기록합니다</h2><ul><li><span aria-hidden="true">✓</span>처음 시작된 시점과 계기</li><li><span aria-hidden="true">✓</span>아픈 위치와 저린 범위</li><li><span aria-hidden="true">✓</span>하기 어려워진 일상 동작</li><li><span aria-hidden="true">✓</span>기존 검사·복용약·과거 치료 반응</li></ul><p>불편한 동작을 억지로 반복해서 확인하지 마세요. 갑작스러운 마비 등 급성 변화가 있으면 예약 상담보다 응급 평가가 우선입니다.</p></section>
-    <section class="pain-section" aria-labelledby="hub-faq-title"><p class="pain-section-label">자주 묻는 질문</p><h2 id="hub-faq-title">오창한의원 통증 상담 전 궁금한 점</h2><div class="pain-faq">{% for f in pain_series.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div></section>
+    <section class="pain-section" aria-labelledby="hub-faq-title"><p class="pain-section-label">자주 묻는 질문</p><h2 id="hub-faq-title">오창 한의원 통증 상담 전 궁금한 점</h2><div class="pain-faq">{% for f in pain_series.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div></section>
     <section class="pain-section pain-hub-sources" aria-labelledby="hub-sources-title"><h2 id="hub-sources-title">출처와 콘텐츠 확인 기준</h2><p>각 상세 글은 AAOS OrthoInfo와 NHS의 질환별 환자 안내를 참고하고, 해당 글 하단에 원문과 참고 범위를 표시했습니다. 의학 정보는 일반 안내이며 진찰을 대체하지 않습니다.</p><a href="https://www.orthoinfo.org/" target="_blank" rel="noopener">AAOS OrthoInfo ↗</a> · <a href="https://www.nhs.uk/conditions/" target="_blank" rel="noopener">NHS Health A to Z ↗</a><p class="pain-editorial">콘텐츠 구성 {{ pain_series.created_at }} · 실제 수정 {{ pain_series.updated_at }} · {% if pain_series.reviewed_by %}의료진 검토 {{ pain_series.reviewed_by }}{% else %}의료진 검수 전{% endif %}</p></section>
   </div>
   {% endif %}
