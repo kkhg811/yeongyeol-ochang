@@ -145,7 +145,7 @@ def search_index():
     idx.append({"title": "오창 안면마비 한의원 | 구안와사 맞춤한약 진료",
                 "url": "treatment/facial-palsy/herbal-care.html",
                 "type": "안면마비 진료",
-                "keywords": "오창한의원 오창 안면마비 한의원 오창 구안와사 안면신경마비 한약 상담"})
+                "keywords": "오창 한의원 오창 안면마비 한의원 오창 구안와사 안면신경마비 한약 상담"})
     for c in CONDITIONS:
         idx.append({"title": "오창 %s 한의원" % c["name"],
                     "url": "conditions/%s.html" % urllib.parse.quote(c["slug"], safe=""),
@@ -354,9 +354,9 @@ def main():
     render("guide_ochang_saturday.html", "guide/ochang-saturday.html")
     render("guide_ochang_sunday.html", "guide/ochang-sunday.html")
     guide_ld = {"@context": "https://schema.org", "@type": "WebPage",
-                "name": "오창한의원 선택 가이드 | 연결한의원 청주오창",
+                "name": "오창 한의원 선택 가이드 | 연결한의원 청주오창",
                 "url": SITE["url"] + "/guide/ochang-clinic",
-                "description": "오창한의원 선택 전 확인할 의료진, 진료 분야, 방문 조건 안내"}
+                "description": "오창 한의원 선택 전 확인할 의료진, 진료 분야, 방문 조건 안내"}
     render("guide_ochang.html", "guide/ochang-clinic.html",
            jsonld=jsonld("guide/ochang-clinic.html", guide_ld))
     render("services_index.html", "services/index.html")
