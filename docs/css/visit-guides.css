@@ -1,0 +1,27 @@
+/* Official visit information: scoped to the reviews and lunch-hour guides. */
+.visit-guide { font-size: 1rem; }
+.visit-guide .visit-reading { max-width: 900px; }
+.visit-guide .visit-reading > .h2 { margin-bottom: 22px; }
+.visit-guide .visit-reading > p { margin-top: 14px; line-height: 1.85; overflow-wrap: anywhere; }
+.visit-guide .page-hero .lead { max-width: 900px; }
+.visit-guide .visit-confirmed { margin-top: 20px; font-size: 0.875rem; color: var(--inkfade); }
+.visit-guide .page-hero .btn-group { margin-top: 24px; }
+.visit-guide .visit-caption { margin-top: 12px; font-size: 0.875rem; color: var(--inkfade); }
+.visit-guide .visit-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 22px; }
+.visit-guide .visit-links a, .visit-guide .visit-contact a { color: var(--jadedeep); text-decoration: underline; text-underline-offset: 4px; }
+.visit-guide .visit-hours { font-size: 1rem; table-layout: fixed; }
+.visit-guide .visit-hours caption { text-align: left; margin-bottom: 12px; font-weight: 600; }
+.visit-guide .visit-hours th:first-child { width: 28%; }
+.visit-guide .visit-hours th, .visit-guide .visit-hours td { overflow-wrap: anywhere; }
+.visit-guide .visit-photo { margin: 0; }
+.visit-guide .visit-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.visit-guide .visit-photo figcaption { margin-top: 12px; color: var(--inkfade); font-size: 0.875rem; }
+.visit-guide .visit-related { margin-top: 24px; }
+.visit-guide .visit-related p { font-size: 1rem; }
+.visit-guide .visit-contact { margin-top: 28px; }
+.visit-guide .faq summary, .visit-guide .faq .answer p { font-size: 1rem; }
+@media (max-width: 600px) {
+  .visit-guide .visit-hours th, .visit-guide .visit-hours td { padding: 14px 8px; }
+  .visit-guide .visit-links { display: block; }
+  .visit-guide .visit-links li + li { margin-top: 14px; }
+}

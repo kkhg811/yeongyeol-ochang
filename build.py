@@ -26,6 +26,7 @@ from columns import PRINCIPLES, PATIENT_QUESTIONS, FAQ_GROUPS
 from pain_series import load_series, schemas as pain_schemas
 from clinical_guides import load_catalog, page_nodes as clinical_nodes, clean_column_blocks, column_focus
 from patient_scenarios import load_scenarios, scenario_profile
+from visit_guides import VISIT_GUIDES, visit_guide_nodes
 
 REVIEW_MODE = os.environ.get("SITE_STAGE", "production") == "review"
 SOURCE_SITE_URL = SITE["url"]
@@ -162,6 +163,8 @@ def search_index():
         {"title": "진료철학", "url": "philosophy.html", "type": "안내", "keywords": "진료 원칙 철학 치료 강도 반응 보정"},
         {"title": "자주 묻는 질문", "url": "faq.html", "type": "안내", "keywords": "FAQ 예약 보험 실비 비용 한약 침 주차 진료시간"},
     ]
+    idx.extend({"title": guide["title"], "url": guide["path"], "type": "공식 방문 안내",
+                "keywords": guide["description"] + " " + guide["keywords"]} for guide in VISIT_GUIDES)
     if PAIN_SERIES:
         idx.append({"title": PAIN_SERIES["h1"], "url": PAIN_SERIES["path"], "type": "통증 가이드", "keywords": PAIN_SERIES["description"]})
     if CLINICAL:
@@ -359,6 +362,11 @@ def main():
                 "description": "오창 한의원 선택 전 확인할 의료진, 진료 분야, 방문 조건 안내"}
     render("guide_ochang.html", "guide/ochang-clinic.html",
            jsonld=jsonld("guide/ochang-clinic.html", guide_ld))
+    for guide in VISIT_GUIDES:
+        guide_path = guide["path"] + ".html"
+        render("visit_guide.html", guide_path, visit_guide=guide,
+               last_modified=guide["updated_at"], sitemap_images=[guide["image"]],
+               jsonld=json.dumps([json.loads(jsonld(guide_path))] + visit_guide_nodes(guide, SITE["url"]), ensure_ascii=False))
     render("services_index.html", "services/index.html")
     for s in SERVICES:
         if s["slug"] == "accident" and CLINICAL:
