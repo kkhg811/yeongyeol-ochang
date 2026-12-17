@@ -140,6 +140,11 @@ def prepare_columns():
     return groups
 
 
+def visit_search_item(guide):
+    return {"title": guide["title"], "url": guide["path"], "type": "공식 방문 안내",
+            "keywords": guide["description"] + " " + guide["keywords"]}
+
+
 def search_index():
     idx = [{"title": s["name"], "url": "services/%s.html" % s["slug"], "type": "진료 안내",
             "keywords": s["short"] + " " + " ".join(s["who"])} for s in SERVICES]
@@ -147,8 +152,15 @@ def search_index():
                 "url": "treatment/facial-palsy/herbal-care.html",
                 "type": "안면마비 진료",
                 "keywords": "오창 한의원 오창 안면마비 한의원 오창 구안와사 안면신경마비 한약 상담"})
+    # 빠른 검색은 8건만 보여주므로 통원 준비 안내를 진료과목과 함께 먼저 노출합니다.
+    for guide in VISIT_GUIDES:
+        if guide.get("service"):
+            idx.append(visit_search_item(guide))
     for c in CONDITIONS:
-        idx.append({"title": "오창 %s 한의원" % c["name"],
+        title = "오창 %s 한의원" % c["name"]
+        if c["slug"] in ("교통사고-한의원", "자동차보험-한의원"):
+            title = "오창 " + c["name"]
+        idx.append({"title": title,
                     "url": "conditions/%s.html" % urllib.parse.quote(c["slug"], safe=""),
                     "type": c["category"],
                     "keywords": " ".join([c["name"], c.get("medicalName") or "", c.get("summary") or ""] +
@@ -163,8 +175,7 @@ def search_index():
         {"title": "진료철학", "url": "philosophy.html", "type": "안내", "keywords": "진료 원칙 철학 치료 강도 반응 보정"},
         {"title": "자주 묻는 질문", "url": "faq.html", "type": "안내", "keywords": "FAQ 예약 보험 실비 비용 한약 침 주차 진료시간"},
     ]
-    idx.extend({"title": guide["title"], "url": guide["path"], "type": "공식 방문 안내",
-                "keywords": guide["description"] + " " + guide["keywords"]} for guide in VISIT_GUIDES)
+    idx.extend(visit_search_item(guide) for guide in VISIT_GUIDES if not guide.get("service"))
     if PAIN_SERIES:
         idx.append({"title": PAIN_SERIES["h1"], "url": PAIN_SERIES["path"], "type": "통증 가이드", "keywords": PAIN_SERIES["description"]})
     if CLINICAL:
@@ -364,7 +375,7 @@ def main():
            jsonld=jsonld("guide/ochang-clinic.html", guide_ld))
     for guide in VISIT_GUIDES:
         guide_path = guide["path"] + ".html"
-        render("visit_guide.html", guide_path, visit_guide=guide,
+        render(guide.get("template", "visit_guide.html"), guide_path, visit_guide=guide,
                last_modified=guide["updated_at"], sitemap_images=[guide["image"]],
                jsonld=json.dumps([json.loads(jsonld(guide_path))] + visit_guide_nodes(guide, SITE["url"]), ensure_ascii=False))
     render("services_index.html", "services/index.html")

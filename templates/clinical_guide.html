@@ -20,7 +20,7 @@
       <p class="clinical-deck">{{ topic.points[0] if topic else (article_lead if is_column else profile.overview) }}</p>
       <div class="clinical-heading-links"><a href="/{{ profile.hub_path }}">{{ profile.name }} 전체 가이드 ↗</a><a href="#reading">본문 읽기 ↓</a></div>
     </header>
-    {% if profile.id == 'other-accident-care' %}<nav class="clinical-heading-links" aria-label="교통사고 진료 준비"><a href="/services/accident">오창 교통사고 한의원 진료 안내 ↗</a><a href="/{{ profile.hub_path }}">사고 후 증상과 진찰 가이드</a><a href="#symptom-check">증상 관찰 체크</a><a href="/location">위치·진료시간</a><a href="{{ site.naver_booking }}">네이버 예약 ↗</a></nav>{% endif %}
+    {% if profile.id == 'other-accident-care' %}<nav class="clinical-heading-links" aria-label="교통사고 진료 준비">{% if traffic_landing %}<a href="/guide/ochang-accident-visit">자동차보험 접수·통원 준비와 진료 메모 8문항</a>{% else %}<a href="/services/accident">오창 교통사고 한의원 진료 안내 ↗</a>{% endif %}<a href="/{{ profile.hub_path }}">사고 후 증상과 진찰 가이드</a><a href="#symptom-check">증상 관찰 체크</a><a href="/location">위치·진료시간</a><a href="{{ site.naver_booking }}">네이버 예약 ↗</a></nav>{% endif %}
     {% if profile.id == "other-accident-care" %}{% include "partials/traffic_accident_contact.html" %}{% endif %}
     {% include "partials/clinical_cards.html" %}
   </div>
