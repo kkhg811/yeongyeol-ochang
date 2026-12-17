@@ -1,0 +1,128 @@
+{% extends "visit_guide.html" %}
+{% block head %}
+<meta property="og:image:alt" content="{{ visit_guide.image_alt }}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1200">
+<link rel="stylesheet" href="/css/accident-visit.css">
+<script src="/js/accident-visit.js" defer></script>
+{% endblock %}
+{% block content %}
+<article class="acc-visit">
+  <header class="acc-intro">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span aria-hidden="true">/</span><a href="/guide/ochang-clinic">방문 안내</a><span aria-hidden="true">/</span><span aria-current="page">{{ visit_guide.label }}</span>
+      </nav>
+      <div class="acc-split">
+        <div>
+          <p class="acc-tag">{{ site.name }} · 첫 방문 안내</p>
+          <h1>{{ visit_guide.h1 }}<br><span>자동차보험 접수와 통원 준비</span></h1>
+          <p class="acc-lead">보험사에서 보낸 문자에 <strong>대인사고 접수번호</strong>와 <strong>보험사 담당자 연락처</strong>가 있는지 확인해 주세요. 내원하셔서 데스크에 알려주시면 접수와 진료 준비를 도와드리겠습니다.</p>
+          <div class="btn-group">
+            <a class="btn btn-jade" href="tel:{{ site.phone_tel }}">전화 {{ site.phone }}</a>
+            <a class="btn btn-outline" href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a>
+          </div>
+        </div>
+        <img src="/{{ visit_guide.image }}" width="1600" height="1200" alt="{{ visit_guide.image_alt }}" fetchpriority="high">
+      </div>
+      <nav class="acc-contents" aria-label="필요한 안내 바로 보기">
+        <a href="#reception">대인 접수</a><a href="#cost">지급보증·비용</a><a href="#memo">진료 메모 8문항</a>
+        <a href="#care">진찰·통원 계획</a><a href="#location">시간·주차</a><a href="#faq">자주 묻는 질문</a>
+      </nav>
+    </div>
+  </header>
+  <section id="reception" class="container acc-part acc-columns">
+    <div>
+      <p class="acc-tag">보험사에 확인하기</p>
+      <h2>사고 접수 문자를 받으셨나요?</h2>
+      <p>차량 수리를 위한 대물 접수와 다친 사람의 진료를 위한 대인 접수는 구분됩니다. 동승하셨다면 본인 이름으로 대인 접수가 되었는지 먼저 확인해 주세요.</p>
+      <p class="acc-alert">사고 뒤 두통이 점점 심해지거나 구토가 반복될 때, 의식이 흐려지거나 말이 어눌해질 때, 팔다리에 새로 힘이 빠지거나 감각이 둔해질 때는 즉시 119에 연락해 응급진료를 받으세요.</p>
+    </div>
+    <dl class="acc-list">
+      <dt>대인 접수번호가 있어요</dt>
+      <dd>보험사에 방문할 의료기관을 ‘연결한의원 청주오창’으로 알려주세요. 데스크에서 보험사명, 대인사고 접수번호와 담당자 연락처를 확인합니다.</dd>
+      <dt>아직 번호를 받지 못했어요</dt>
+      <dd>보험사에 대인 접수 진행 상황을 물어보세요. 당일 방문을 원하시면 한의원에 현재 상황을 알려주시고 접수 가능 시간과 비용 처리 방법을 문의해 주세요.</dd>
+    </dl>
+  </section>
+  <section id="cost" class="acc-tint">
+    <div class="container acc-part acc-columns">
+      <div>
+        <p class="acc-tag">비용 확인하기</p>
+        <h2>접수번호와 지급보증은 어떻게 다른가요?</h2>
+        <p>접수번호는 보험사가 사고를 접수한 기록을 찾는 데 씁니다. 지급보증은 보험사가 의료기관에 진료비를 지급할지, 얼마까지 지급할지 알려주는 절차입니다.</p>
+        <a class="acc-link" href="/guide/ochang-other-accident-care/daily">보험 적용과 비용 확인 가이드</a>
+      </div>
+      <dl class="acc-list">
+        <dt>보험사가 지급하는 범위</dt>
+        <dd>한의원이 자동차보험으로 청구할 수 있는 진료비는 원칙적으로 환자에게 따로 청구하지 않습니다.</dd>
+        <dt>개별 확인이 필요한 경우</dt>
+        <dd>보험사의 지급보증이 중단되었거나 지급 한도를 넘는 비용 등은 환자 부담이 생길 수 있습니다. 진찰 후 제안받은 항목별로 보험 적용 여부와 예상 부담액을 확인해 주세요.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="container acc-part" id="memo">
+    <p class="acc-tag">진료실에서 들려주실 이야기</p>
+    <h2>진료 전에 무엇을 기억해 두면 좋을까요?</h2>
+    <p class="acc-narrow">사고 직후에는 괜찮다가 몇 시간 뒤에 목이 뻣뻣해질 수도 있습니다. 밤에 돌아누울 때 어깨가 아팠는지, 아침에 일어나 고개를 돌릴 때 목이 당겼는지처럼 <strong>언제 어떤 동작이 달라졌는지</strong> 떠올려 보세요.</p>
+    <fieldset class="acc-check" aria-describedby="memo-note">
+      <legend>진료 때 이야기할 항목을 골라 주세요.</legend>
+      <p id="memo-note">선택한 항목은 이 화면에서만 메모로 정리합니다. 서버에 보내거나 저장하지 않으며, 응답으로 진단하거나 점수를 매기지 않습니다.</p>
+      <div class="acc-questions">
+        {% for question, topic in visit_guide.questions %}
+        <label><input type="checkbox" value="{{ topic }}" autocomplete="off"><span>{{ question }}</span></label>
+        {% endfor %}
+      </div>
+      <div class="acc-output" hidden>
+        <div><strong>내 진료 메모</strong><button type="button" class="acc-clear">선택 초기화</button></div>
+        <p aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </fieldset>
+  </section>
+
+  <section id="care" class="acc-tint">
+    <div class="container acc-part acc-split">
+      <img loading="lazy" src="/images/treat/pulse-consult.webp" width="1600" height="1067" alt="진료실에서 한의사가 환자의 손목에 손을 대고 진찰하는 모습">
+      <div>
+        <p class="acc-tag">진찰과 다음 방문</p>
+        <h2>다시 편해지고 싶은 동작을 알려주세요</h2>
+        <p>첫 진료에서는 사고 경위와 기존 검사 결과를 듣고 목·어깨·허리 움직임과 감각, 근력 변화를 살핍니다. 다른 검사나 진료가 먼저 필요한지도 확인합니다.</p>
+        <p>진찰 결과와 복용약, 알레르기를 고려해 침·약침·추나요법·한약 중 어떤 치료가 적합할지, 어떤 점을 주의할지 설명드립니다.</p>
+        <p>다음 방문 때는 같은 동작을 기준으로 이전과 비교합니다. 예를 들어 출근길에 불편 없이 앉아 있을 수 있는 시간, 밤에 통증으로 잠에서 깬 횟수 등을 듣고 통원 간격과 치료 계획을 조정합니다.</p>
+        <div class="acc-more"><a href="/services/accident">교통사고 치료별 안내</a><a href="/about">의료진 이력·진료 일정</a><a href="/guide/ochang-other-accident-care/followup">일상 복귀 점검</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container acc-part acc-columns" id="location">
+    <div>
+      <p class="acc-tag">평일 야간 · 주말 · 공휴일</p>
+      <h2>오창에서 통원하실 때</h2>
+      <p>오시기 전에 초진 접수 가능 시간과 담당 원장 일정을 확인해 주세요. 데스크에 <strong>대인사고 접수번호와 보험사 담당자 연락처</strong>를 알려주시면 지급보증 확인을 도와드립니다.</p>
+      <div class="acc-more"><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a><a href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a><a href="/location">약도·주차장 사진</a></div>
+    </div>
+    <dl class="acc-list">
+      {% for h in site.hours %}
+      <dt>{{ h.label }}</dt><dd>{{ h.time }} · {{ h.sub }}</dd>
+      {% endfor %}
+      <dt>{{ site.address }}</dt>
+      <dd>부영6단지 정문 건너편, 정희석 내과와 베스킨라빈스가 있는 건물 3층입니다. 전용 주차장은 내비게이션에 <strong>주성리 617</strong>을 검색해 주세요. 진료 후 데스크에서 출차용 코인을 받아 가세요.</dd>
+    </dl>
+  </section>
+  <section id="faq" class="acc-tint">
+    <div class="container acc-part">
+      <h2>교통사고 진료 전 자주 묻는 질문</h2>
+      <div class="faq">
+        {% for item in visit_guide.faq %}
+        <details><summary>{{ item.q }}</summary><div class="answer"><p>{{ item.a }}</p></div></details>
+        {% endfor %}
+      </div>
+      <footer class="acc-sources">
+        <p>{{ site.name }} · <time datetime="{{ visit_guide.updated_at }}">{{ visit_guide.updated_at }}</time> 작성</p>
+        <p>참고 자료 · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029372977">자동차손해배상 보장법 제12조</a> · <a href="https://www.nhs.uk/conditions/whiplash/">영국 NHS 경추 편타손상 안내</a> · <a href="https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html">미국 CDC 머리 손상 후 위험 신호</a></p>
+      </footer>
+    </div>
+  </section>
+</article>
+{% endblock %}
