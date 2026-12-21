@@ -14,7 +14,7 @@
         <a href="services/gongjindan.html">녹용 2배 공진단</a>
         <a href="services/diet.html">한방 다이어트</a>
         <a href="services/chuna.html">추나·통증치료</a>
-        <a href="services/accident.html">교통사고 후유증</a>
+        <a href="/services/accident">교통사고 진료</a>
         <a href="treatment/facial-palsy/herbal-care.html">오창 안면마비·구안와사</a>
       </div>
       <div class="btn-group">
@@ -66,7 +66,7 @@
       <tbody>
         <tr><th scope="row">의료진</th><td>김현교 대표원장·신재형·이상현 원장이 요일별로 진료합니다. 담당 원장의 이력과 진료 요일을 확인해 주세요.<br><a class="link-arrow" href="about.html">의료진·진료 일정 →</a></td></tr>
         <tr><th scope="row">진료·비용 상담</th><td>침·약침·추나요법·한약 진료를 안내합니다. 내 증상에 필요한 치료, 예상 비용과 보험 적용 여부는 진찰·상담 과정에서 확인하세요.<br><a class="link-arrow" href="services/index.html">진료과목 안내 →</a></td></tr>
-        <tr><th scope="row">교통사고</th><td>대인사고 접수번호와 보험사 담당자 연락처를 준비해 주세요.<br><a class="link-arrow" href="/guide/ochang-accident-visit">오창 교통사고 한의원 접수·통원 준비</a><br><a class="link-arrow" href="/guide/ochang-accident-neck-pain">교통사고 후 목·어깨 통증과 수면 불편</a></td></tr>
+        <tr><th scope="row">교통사고</th><td><a class="link-arrow" href="/services/accident">오창 교통사고 한의원 진료·방문 안내</a><br>대인사고 접수번호와 보험사 담당자 연락처를 준비해 주세요.<br><a class="link-arrow" href="/guide/ochang-accident-visit">대인 접수번호와 지급보증 확인</a><br><a class="link-arrow" href="/guide/ochang-accident-neck-pain">목 통증에 팔 저림이나 두통이 동반될 때</a></td></tr>
         <tr><th scope="row">진료시간</th><td>{% for h in site.hours %}{{ h.label }} {{ h.time }} · {{ h.sub }}{% if not loop.last %}<br>{% endif %}{% endfor %}<br><a class="link-arrow" href="/guide/ochang-clinic-lunch">오창 한의원 점심시간·접수 안내</a><br><a class="link-arrow" href="guide/ochang-weekend-clinic.html">주말 접수·방문 안내 →</a></td></tr>
         <tr><th scope="row">위치·주차</th><td>{{ site.address }}<br>{{ site.landmark }}<br>전용 주차장은 내비게이션에서 ‘주성리 617’을 검색하고, 진료 후 데스크에서 출차용 코인을 받아 주세요.<br><a class="link-arrow" href="location.html">위치·주차 동선 →</a></td></tr>
       </tbody>

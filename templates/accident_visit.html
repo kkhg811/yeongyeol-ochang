@@ -16,8 +16,8 @@
       <div class="acc-split">
         <div>
           <p class="acc-tag">{{ site.name }} · 첫 방문 안내</p>
-          <h1>{{ visit_guide.h1 }}<br><span>자동차보험 접수와 통원 준비</span></h1>
-          <p class="acc-lead">보험사에서 보낸 문자에 <strong>대인사고 접수번호</strong>와 <strong>보험사 담당자 연락처</strong>가 있는지 확인해 주세요. 내원하셔서 데스크에 알려주시면 접수와 진료 준비를 도와드리겠습니다.</p>
+          <h1>{{ visit_guide.h1 }}<br><span>접수번호와 지급보증 확인</span></h1>
+          <p class="acc-lead"><strong>아직 대인 접수번호를 받지 못하셨나요?</strong> 보험사에 본인 이름으로 대인 접수가 됐는지 먼저 물어보세요. 번호를 받았다면 보험사 담당자 연락처와 함께 내원 시 데스크에 알려주세요.</p>
           <div class="btn-group">
             <a class="btn btn-jade" href="tel:{{ site.phone_tel }}">전화 {{ site.phone }}</a>
             <a class="btn btn-outline" href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a>
@@ -34,15 +34,17 @@
   <section id="reception" class="container acc-part acc-columns">
     <div>
       <p class="acc-tag">보험사에 확인하기</p>
-      <h2>사고 접수 문자를 받으셨나요?</h2>
+      <h2>차량 수리 문자만 왔다면 어떻게 하나요?</h2>
       <p>차량 수리를 위한 대물 접수와 다친 사람의 진료를 위한 대인 접수는 구분됩니다. 동승하셨다면 본인 이름으로 대인 접수가 되었는지 먼저 확인해 주세요.</p>
       <p class="acc-alert">사고 뒤 두통이 점점 심해지거나 구토가 반복될 때, 의식이 흐려지거나 말이 어눌해질 때, 팔다리에 새로 힘이 빠지거나 감각이 둔해질 때는 즉시 119에 연락해 응급진료를 받으세요.</p>
     </div>
     <dl class="acc-list">
       <dt>대인 접수번호가 있어요</dt>
       <dd>보험사에 방문할 의료기관을 ‘연결한의원 청주오창’으로 알려주세요. 데스크에서 보험사명, 대인사고 접수번호와 담당자 연락처를 확인합니다.</dd>
-      <dt>아직 번호를 받지 못했어요</dt>
-      <dd>보험사에 대인 접수 진행 상황을 물어보세요. 당일 방문을 원하시면 한의원에 현재 상황을 알려주시고 접수 가능 시간과 비용 처리 방법을 문의해 주세요.</dd>
+      <dt>보험사에 이렇게 물어보세요</dt>
+      <dd>“제가 다친 건도 접수됐나요? 제 대인 접수번호와 담당자 연락처를 문자로 받고 싶습니다. 연결한의원 청주오창에 지급보증을 보내셨는지도 확인해 주세요.”</dd>
+      <dt>접수 확인 전에 진료가 필요해요</dt>
+      <dd><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a>로 현재 접수 상황을 알려주세요. 방문 가능한 시간과 지급보증 확인 전 비용 처리 방법을 안내해 드립니다. 응급 증상이 있으면 보험 절차를 기다리지 마세요.</dd>
     </dl>
   </section>
   <section id="cost" class="acc-tint">
@@ -90,7 +92,7 @@
         <p>첫 진료에서는 사고 경위와 기존 검사 결과를 듣고 목·어깨·허리 움직임과 감각, 근력 변화를 살핍니다. 다른 검사나 진료가 먼저 필요한지도 확인합니다.</p>
         <p>진찰 결과와 복용약, 알레르기를 고려해 침·약침·추나요법·한약 중 어떤 치료가 적합할지, 어떤 점을 주의할지 설명드립니다.</p>
         <p>다음 방문 때는 같은 동작을 기준으로 이전과 비교합니다. 예를 들어 출근길에 불편 없이 앉아 있을 수 있는 시간, 밤에 통증으로 잠에서 깬 횟수 등을 듣고 통원 간격과 치료 계획을 조정합니다.</p>
-        <div class="acc-more"><a href="/services/accident">교통사고 치료별 안내</a><a href="/guide/ochang-accident-neck-pain">교통사고 후 목·어깨 통증과 수면 불편</a><a href="/about">의료진 이력·진료 일정</a><a href="/guide/ochang-other-accident-care/followup">일상 복귀 점검</a></div>
+        <div class="acc-more"><a href="/services/accident">오창 교통사고 한의원 진료 안내</a><a href="/guide/ochang-accident-neck-pain">목 통증에 팔 저림·두통이 동반될 때</a><a href="/about">의료진 이력·진료 일정</a><a href="/guide/ochang-other-accident-care/followup">일상 복귀 점검</a></div>
       </div>
     </div>
   </section>
@@ -119,7 +121,7 @@
         {% endfor %}
       </div>
       <footer class="acc-sources">
-        <p>{{ site.name }} · <time datetime="{{ visit_guide.updated_at }}">{{ visit_guide.updated_at }}</time> 작성</p>
+        <p>{{ site.name }} · <time datetime="{{ visit_guide.updated_at }}">{{ visit_guide.updated_at }}</time> 수정</p>
         <p>참고 자료 · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029372977">자동차손해배상 보장법 제12조</a> · <a href="https://www.nhs.uk/conditions/whiplash/">영국 NHS 경추 편타손상 안내</a> · <a href="https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html">미국 CDC 머리 손상 후 위험 신호</a></p>
       </footer>
     </div>

@@ -20,13 +20,19 @@
       <p class="clinical-deck">{{ topic.points[0] if topic else (article_lead if is_column else profile.overview) }}</p>
       <div class="clinical-heading-links"><a href="/{{ profile.hub_path }}">{{ profile.name }} 전체 가이드 ↗</a><a href="#reading">본문 읽기 ↓</a></div>
     </header>
-    {% if profile.id == 'other-accident-care' %}<nav class="clinical-heading-links" aria-label="교통사고 진료 준비">{% if traffic_landing %}<a href="/guide/ochang-accident-visit">자동차보험 접수·통원 준비와 진료 메모 8문항</a><a href="/guide/ochang-accident-neck-pain">교통사고 후 목·어깨 통증과 수면 불편</a>{% else %}<a href="/services/accident">오창 교통사고 한의원 진료 안내 ↗</a>{% endif %}<a href="/{{ profile.hub_path }}">사고 후 증상과 진찰 가이드</a><a href="#symptom-check">증상 관찰 체크</a><a href="/location">위치·진료시간</a><a href="{{ site.naver_booking }}">네이버 예약 ↗</a></nav>{% endif %}
+    {% if profile.id == 'other-accident-care' %}<nav class="clinical-heading-links" aria-label="교통사고 진료 준비">{% if not traffic_landing %}<a href="/services/accident">오창 교통사고 한의원 진료 안내 ↗</a>{% endif %}{% for link in accident_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}<a href="/{{ profile.hub_path }}">사고 후 증상과 진찰 가이드</a><a href="#symptom-check">증상 관찰 체크</a><a href="/location">위치·진료시간</a><a href="{{ site.naver_booking }}">네이버 예약 ↗</a></nav>{% endif %}
     {% if profile.id == "other-accident-care" %}{% include "partials/traffic_accident_contact.html" %}{% endif %}
     {% include "partials/clinical_cards.html" %}
   </div>
   <div class="container clinical-reading" id="reading">
     <article class="clinical-article">
       {% if traffic_landing %}
+      <section class="clinical-section" id="first-visit">
+        <h2>오늘 오창에서 첫 진료를 받으시려면</h2>
+        <p>전화로 방문하실 시간과 초진 여부를 알려주세요. 보험사에서 받은 대인사고 접수번호와 담당자 연락처가 있으면 데스크에 보여주세요. 번호가 아직 없다면 접수 진행 상황과 비용 처리 방법을 먼저 확인해 드립니다.</p>
+        <p>오창읍 2산단로 132, 정희석 내과와 베스킨라빈스가 있는 부민빌딩 3층입니다. 전용 주차장으로 오실 때는 내비게이션에 ‘주성리 617’을 검색하세요.</p>
+        <div class="clinical-heading-links"><a href="#traffic-doctors">담당 의료진 확인</a><a href="/location">주차장 입구와 약도</a><a href="tel:{{ traffic_clinic.phone_tel }}">초진 접수 문의 {{ traffic_clinic.phone }}</a></div>
+      </section>
       {% include "partials/traffic_accident_care.html" %}
       {% for section in profile.reading_sections %}<section class="clinical-section"><h2>{{ section.heading }}</h2><p>{{ section.text }}</p></section>{% endfor %}
       {% elif is_column %}

@@ -128,7 +128,7 @@ FEATURED = [
     {"title": "반복되는 식욕과 체중 정체에는 이유가 있습니다", "desc": "현재 체중뿐 아니라 식사, 수면, 활동량과 과거 약물 반응을 확인하는 한방 다이어트 진료입니다.",
      "caption": "식욕 조절을 돕는 연결 감비환", "image": "images/cards/diet.webp", "href": "services/diet.html", "label": "한방 다이어트"},
     {"title": "사고 직후 안 아파도 후유증이 걱정되신다면", "desc": "보험 접수 확인부터 통합 진단, 침·약침·뜸·한약·추나까지 사고 후유증을 체계적으로 관리합니다.",
-     "caption": "사고 후 증상·자동차보험 접수 안내", "image": "images/treat/acupuncture-3.webp", "href": "services/accident.html", "label": "교통사고 후유증"},
+     "caption": "사고 후 증상·자동차보험 접수 안내", "image": "images/treat/acupuncture-3.webp", "href": "/services/accident", "label": "교통사고 후유증"},
     {"title": "또래보다 더디거나 잔병치레가 잦은 아이라면", "desc": "성장·식욕·수면·비염 등 아이의 생활 패턴을 살펴 녹용 분골을 더한 성장보약으로 관리합니다.",
      "caption": "아이의 성장 시기를 놓치지 않도록", "image": "images/cards/growth.webp", "href": "services/growth.html", "label": "성장보약 · 소아"},
     {"title": "증상을 억누르기보다 몸의 균형을 회복합니다", "desc": "비염·두통·어지럼·소화장애·갱년기 증후군을 체질 맞춤 한약으로 살피는 체질개선 클리닉입니다.",
