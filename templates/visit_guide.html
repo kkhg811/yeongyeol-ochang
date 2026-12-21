@@ -74,7 +74,7 @@
       <div class="grid-2 visit-related">
         {% for item in visit_guide.related %}<a class="tile" href="{{ item.href }}"><h3>{{ item.label }}</h3><p>{{ item.text }}</p></a>{% endfor %}
       </div>
-      <p class="visit-contact"><strong>{{ site.name }}</strong><br>{{ site.address }}<br><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a> · <a href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a> · <a href="/location">위치·주차</a></p>
+      <p class="visit-contact"><strong>{{ site.name }}</strong><br>{{ site.address }}<br>{{ site.landmark }}<br><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a> · <a href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a> · <a href="/location">위치·주차</a></p>
     </div>
   </section>
 </div>

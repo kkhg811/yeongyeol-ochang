@@ -170,7 +170,7 @@ def search_index():
                     "type": "건강정보", "keywords": c["group"] + " " + c["summary"]})
     idx += [
         {"title": "오시는 길 · 주차 안내", "url": "location.html", "type": "안내",
-         "keywords": "주차 위치 주소 지도 길찾기 주성리 617 부영 부민빌딩 오창 2산단로 진료시간 야간 주말 공휴일"},
+         "keywords": f"주차 위치 주소 지도 길찾기 주성리 617 부영 부민빌딩 오창 2산단로 진료시간 야간 주말 공휴일 {SITE['landmark']}"},
         {"title": "원장 소개", "url": "about.html", "type": "안내", "keywords": "원장 김현교 신재형 이상현 이력 진료요일"},
         {"title": "진료철학", "url": "philosophy.html", "type": "안내", "keywords": "진료 원칙 철학 치료 강도 반응 보정"},
         {"title": "자주 묻는 질문", "url": "faq.html", "type": "안내", "keywords": "FAQ 예약 보험 실비 비용 한약 침 주차 진료시간"},
