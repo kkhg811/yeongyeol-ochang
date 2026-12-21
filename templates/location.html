@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}오시는 길 · 주차 안내 | {{ site.name }}{% endblock %}
-{% block description %}연결한의원 청주오창 위치: 충북 청주시 청원구 오창읍 2산단로 132, 부민빌딩 3층 (부영6단지 정문 건너편). 전용 주차장 이용 방법과 진료시간 안내.{% endblock %}
+{% block description %}{{ site.name }} 오시는 길. {{ site.address }}. {{ site.landmark }}입니다. 전용 주차장(주성리 617) 이용 방법과 진료시간을 확인하세요.{% endblock %}
 {% block og_image %}images/location/map-poster.webp{% endblock %}
 {% block content %}
 <section class="page-hero">
@@ -8,7 +8,7 @@
     <nav class="breadcrumb"><a href="{{ root }}index.html">홈</a><span>/</span><span>오시는 길</span></nav>
     <p class="eyebrow">오시는 길</p>
     <h1>위치 안내</h1>
-    <p class="lead">{{ site.address }} · {{ site.landmark }}</p>
+    <p class="lead" style="text-wrap:balance">{{ site.address }}<br>{{ site.landmark }}</p>
   </div>
 </section>
 <section class="section">
@@ -27,8 +27,9 @@
     </div>
     <div data-reveal>
       <h2 class="h2" style="font-size:24px">{{ site.name }}</h2>
-      <p class="lead" style="margin-top:8px">{{ site.address }}</p>
-      <p class="muted small">지번: {{ site.address_jibun }} · {{ site.landmark }}</p>
+      <p class="lead" style="margin-top:8px;text-wrap:balance">{{ site.address }}</p>
+      <p style="text-wrap:balance">{{ site.landmark }}</p>
+      <p class="muted small">지번: {{ site.address_jibun }}</p>
       <p style="margin-top:10px"><a class="btn btn-brick" href="tel:{{ site.phone_tel }}">대표전화 {{ site.phone }}</a></p>
 
       <h3 class="h3" style="margin-top:36px">진료시간</h3>
