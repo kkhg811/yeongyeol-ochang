@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """공식 후기 확인·점심시간·교통사고 접수 안내. 질환 가이드와 분리한 방문 정보입니다."""
 
+if __package__:
+    from .site_info import LOCATION_GUIDE
+else:
+    from site_info import LOCATION_GUIDE
+
 VISIT_GUIDES = [
     {
         "path": "guide/ochang-clinic-reviews",
@@ -128,7 +133,8 @@ VISIT_GUIDES = [
                 "id": "location-and-parking",
                 "heading": "접수 전 위치와 주차 동선도 확인하세요",
                 "paragraphs": [
-                    "연결한의원 청주오창은 부영6단지 정문 건너편 부민빌딩 3층에 있습니다. 전용 주차장은 한의원 건너편 뚜레쥬르 건물 옆이며 내비게이션에서는 주성리 617을 검색해 주세요.",
+                    LOCATION_GUIDE,
+                    "전용 주차장은 한의원 건너편 뚜레쥬르 건물 옆이며 내비게이션에서는 주성리 617을 검색해 주세요.",
                     "진료 후 데스크에서 출차용 코인을 받아 차량에 탑승하기 전에 투입하는 방식으로 안내하고 있습니다. 정확한 주차장 입구와 출차 방법은 공식 위치·주차 페이지의 사진을 확인해 주세요.",
                 ],
                 "links": [{"href": "/location", "label": "약도·전용 주차장·출차 방법 확인"}],
