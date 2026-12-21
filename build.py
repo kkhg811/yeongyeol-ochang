@@ -146,7 +146,7 @@ def visit_search_item(guide):
 
 
 def search_index():
-    idx = [{"title": s["name"], "url": "services/%s.html" % s["slug"], "type": "진료 안내",
+    idx = [{"title": s["name"], "url": "services/accident" if s["slug"] == "accident" else "services/%s.html" % s["slug"], "type": "진료 안내",
             "keywords": s["short"] + " " + " ".join(s["who"])} for s in SERVICES]
     idx.append({"title": "오창 안면마비 한의원 | 구안와사 맞춤한약 진료",
                 "url": "treatment/facial-palsy/herbal-care.html",
@@ -243,6 +243,9 @@ def render(template, out_path, **ctx):
              if "title" in page_template.blocks else SITE["title"])
     description = ("".join(page_template.blocks["description"](metadata_ctx)).strip()
                    if "description" in page_template.blocks else SITE["description"])
+    # Child accident templates inherit their title/description blocks from visit_guide.
+    if "visit_guide" in ctx:
+        title, description = ctx["visit_guide"]["title"], ctx["visit_guide"]["description"]
     title, description = unescape(title), unescape(description)
     schemas = json.loads(base["jsonld"])
     if not isinstance(schemas, list):
@@ -272,6 +275,10 @@ def render(template, out_path, **ctx):
 def render_clinical(profile, entry=None, topic=None, column=None):
     path = topic["path"] if topic else entry["path"]
     canonical_path = path if topic else entry["canonical_path"]
+    # Keep the clinical catalog date unchanged on pages outside this navigation update.
+    guide_links = TRAFFIC_CLINIC["guide_links"].get(urllib.parse.unquote(path), [])
+    if guide_links:
+        profile = {**profile, "updated_at": TRAFFIC_CLINIC["guide_revision"]}
     all_topics = profile["topics"]
     i = topic["position"] - 1 if topic else 0
     related = [e for e in CLINICAL["columns"] if e["profile_id"] == profile["id"] and e["path"] != path][:4]
@@ -283,6 +290,7 @@ def render_clinical(profile, entry=None, topic=None, column=None):
            is_column=bool(column), article_blocks=blocks, article_lead=first,
            is_profile_hub=path == profile["hub_path"],
            traffic_clinic=TRAFFIC_CLINIC,
+           accident_links=[TRAFFIC_CLINIC["guide_destinations"][key] for key in guide_links],
            traffic_landing=profile["id"] == "other-accident-care" and path == "services/accident",
            article_focus=focus, article_companion=companion,
            related_articles=related, entry_context=context,
@@ -382,7 +390,8 @@ def main():
     for s in SERVICES:
         if s["slug"] == "accident" and CLINICAL:
             clinical = CLINICAL["profiles_by_id"]["other-accident-care"]
-            service = clinical["service_page"]
+            service = {**clinical["service_page"], "description": TRAFFIC_CLINIC["service_description"],
+                       "overview": TRAFFIC_CLINIC["service_intro"]}
             landing = {**clinical, "overview": service["overview"], "reading_sections": service["reading_sections"], "faq": service["faq"]}
             entry = {"slug": "accident-service", "name": "교통사고 한의원 진료 준비", "display_name": "오창 교통사고 한의원",
                      "path": "services/accident", "canonical_path": "services/accident", "relationship": "service-context",

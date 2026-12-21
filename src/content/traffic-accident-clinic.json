@@ -1,4 +1,20 @@
 {
+  "guide_revision": "2026-12-21",
+  "service_intro": "청주 오창에서 교통사고 후 진료를 받으실 분께 자동차보험 접수와 진찰 과정, 담당 의료진을 안내합니다. 평일은 오후 8시까지, 주말과 공휴일은 오후 3시까지 진료합니다. 당일 접수 가능 시간은 출발 전에 확인해 주세요.",
+  "service_description": "연결한의원 청주오창의 교통사고 진료 안내입니다. 사고 후 목·허리 통증 진찰, 자동차보험 접수와 지급보증, 의료진 일정과 평일 야간·주말 진료시간, 부민빌딩 주차를 확인하세요.",
+  "guide_links": {
+    "services/accident": ["visit", "neck"],
+    "conditions/accident": ["neck", "visit"],
+    "conditions/교통사고-한의원": ["neck", "visit"],
+    "conditions/자동차보험-한의원": ["visit"],
+    "guide/ochang-other-accident-care/daily": ["visit"],
+    "column/오창-교통사고-다음날-통증": ["neck"],
+    "column/오창-자동차보험-한의원-진료전-메모": ["visit"]
+  },
+  "guide_destinations": {
+    "visit": {"href": "/guide/ochang-accident-visit", "label": "대인 접수번호와 지급보증 확인"},
+    "neck": {"href": "/guide/ochang-accident-neck-pain", "label": "목 통증에 팔 저림이나 두통이 동반될 때"}
+  },
   "address": "충북 청주시 청원구 오창읍 2산단로 132, 부민빌딩 3층",
   "phone": "043-715-3688",
   "phone_tel": "0437153688",
