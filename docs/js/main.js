@@ -2,24 +2,49 @@
 (function () {
   "use strict";
 
-  // ── 모바일 메뉴 ──────────────────────────────────────────────────────────
+  // ── 공통 메뉴 ──────────────────────────────────────────────────────────
   var toggle = document.querySelector(".menu-toggle");
   var mobileNav = document.querySelector(".mobile-nav");
+  var guides = document.querySelector(".nav-guides");
   if (toggle && mobileNav) {
-    toggle.addEventListener("click", function () {
-      var open = mobileNav.classList.toggle("open");
+    function setMobileOpen(open) {
+      mobileNav.classList.toggle("open", open);
       toggle.classList.toggle("open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    }
+    toggle.addEventListener("click", function () {
+      setMobileOpen(!mobileNav.classList.contains("open"));
+    });
+    function dismissOutside(event) {
+      if (guides && guides.open && !guides.contains(event.target)) guides.open = false;
+      if (mobileNav.classList.contains("open") && !toggle.contains(event.target) && !mobileNav.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    }
+    document.addEventListener("click", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (guides && guides.open) {
+        guides.open = false;
+        guides.querySelector("summary").focus();
+      } else if (mobileNav.classList.contains("open")) {
+        setMobileOpen(false);
+        toggle.focus();
+      }
+    });
+    var mobileWidth = window.matchMedia("(max-width: 720px)");
+    mobileWidth.addEventListener("change", function () {
+      setMobileOpen(false);
+      if (guides) guides.open = false;
     });
   }
 
-  // ── 현재 페이지 내비 활성화 ───────────────────────────────────────────────
-  var here = location.pathname.replace(/index\.html$/, "");
-  document.querySelectorAll(".main-nav a").forEach(function (a) {
-    var href = a.getAttribute("href");
-    if (!href) return;
-    var target = new URL(href, location.href).pathname.replace(/index\.html$/, "");
-    if (target !== "/" && here.indexOf(target) === 0) a.classList.add("active");
+  // 질환·칼럼 하위 문서에서는 해당 목록 메뉴를 표시한다.
+  document.querySelectorAll('.main-nav a[href$="/index.html"]').forEach(function (a) {
+    var section = new URL(a.href).pathname.replace(/index\.html$/, "");
+    if (location.pathname.startsWith(section)) a.classList.add("active");
   });
 
   // ── 스크롤 리빌 ─────────────────────────────────────────────────────────
