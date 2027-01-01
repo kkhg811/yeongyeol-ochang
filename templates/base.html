@@ -37,6 +37,11 @@
 <body>
 <a class="pain-skip" href="#main-content">본문 바로가기</a>
 {% if review_mode %}<div class="pain-review-banner" role="note">검토용 사이트 · 운영 사이트 반영 전 · 새 가이드 의료진 검수 전</div>{% endif %}
+{% macro nav_link(item) -%}
+  {%- set href = item.href if item.href.startswith('/') else root ~ item.href -%}
+  {%- set current = page_path.removesuffix('.html') == item.href.lstrip('/').removesuffix('.html') -%}
+  <a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+{%- endmacro %}
 <header class="site-header">
   <div class="container">
     <a class="brand" href="{{ root }}index.html" aria-label="{{ site.name }} 홈">
@@ -44,16 +49,39 @@
       <span>연결한의원</span><span class="brand-branch">청주오창</span>
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
-      {% for n in nav %}<a href="{{ root }}{{ n.href }}">{{ n.label }}</a>{% endfor %}
+      {% for n in nav %}
+        {% if n.children %}
+        <div class="nav-feature">
+          {{ nav_link(n) }}
+          <details class="nav-guides">
+            <summary aria-label="{{ n.label }} 상세 안내"></summary>
+            <div class="nav-panel">
+              {% for guide in n.children %}{{ nav_link(guide) }}{% endfor %}
+            </div>
+          </details>
+        </div>
+        {% else %}
+          {{ nav_link(n) }}
+        {% endif %}
+      {% endfor %}
     </nav>
     <div class="header-actions">
       <a class="btn btn-outline btn-sm" href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a>
       <a class="btn btn-brick btn-sm" href="tel:{{ site.phone_tel }}">상담문의 {{ site.phone }}</a>
     </div>
-    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-  <nav class="mobile-nav" aria-label="모바일 메뉴">
-    {% for n in nav %}<a href="{{ root }}{{ n.href }}">{{ n.label }}</a>{% endfor %}
+  <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
+    {% for n in nav %}
+      {% if n.children %}
+      <div class="nav-feature">
+        {{ nav_link(n) }}
+        {% for guide in n.children %}{{ nav_link(guide) }}{% endfor %}
+      </div>
+      {% else %}
+        {{ nav_link(n) }}
+      {% endif %}
+    {% endfor %}
     <a href="{{ root }}services/index.html">진료과목 전체</a>
     <a href="{{ root }}location.html">오시는 길</a>
     <a href="{{ root }}faq.html">자주 묻는 질문</a>

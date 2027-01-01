@@ -41,6 +41,13 @@ LOCATION_GUIDE = (
 )
 
 NAV = [
+    {
+        "label": "교통사고 진료", "href": "/services/accident",
+        "children": [
+            {"label": "자동차보험 적용·비용", "href": "/guide/ochang-other-accident-care/daily"},
+            {"label": "대인 접수·지급보증", "href": "/guide/ochang-accident-visit"},
+        ],
+    },
     {"label": "녹용2배공진단", "href": "services/gongjindan.html"},
     {"label": "다이어트", "href": "services/diet.html"},
     {"label": "추나·통증질환", "href": "services/chuna.html"},
