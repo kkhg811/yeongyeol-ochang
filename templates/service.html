@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ s.name }} | {{ site.name }}{% endblock %}
+{% block title %}{{ s.page_title | default(s.name ~ " | " ~ site.name) }}{% endblock %}
 {% block description %}{{ s.lead }}{% endblock %}
 {% block og_image %}{{ s.image }}{% endblock %}
 {% block content %}
@@ -30,7 +30,16 @@
 
       <div class="answer-box">
         <div class="label">30초 핵심 답변</div>
+        {% if s.slug == "chuna" %}
+        <p>이전에 받은 검사 결과와 복용 중인 약이 있다면 알려주세요. 교통사고 후 처음 오신다면 대인 접수번호와 보험사 담당자 연락처도 준비해 주세요.</p>
+        <div class="tag-list">
+          <a href="#chuna-insurance">추나요법 보험 안내</a>
+          <a href="/conditions/chuna">추나 치료 전 확인할 사항</a>
+          <a href="/guide/ochang-accident-visit">교통사고 접수 준비</a>
+        </div>
+        {% else %}
         <p>{{ s.lead }} {{ s.who[0] }}이라면 현재 상태와 기존 검사 결과를 확인한 뒤 적용 가능 여부를 상담할 수 있습니다.</p>
+        {% endif %}
         <p class="meta">진료기관: {{ site.name }} · 진료체계: 체질별·단계별 진료 · 위치: {{ site.address_short }}<br>작성·검토: {{ s.reviewer }}</p>
       </div>
 
@@ -52,7 +61,7 @@
       </div>
 
       {% if s.insurance %}
-      <h2>{{ s.insurance.title }}</h2>
+      <h2{% if s.slug == "chuna" %} id="chuna-insurance" style="scroll-margin-top:100px"{% endif %}>{{ s.insurance.title }}</h2>
       <div class="info-table">
         {% for row in s.insurance.rows %}
         <div class="info-row"><span class="k">{{ row[0] }}</span><span class="v">{{ row[1] }}</span></div>
@@ -66,6 +75,14 @@
         {% for q in s.faq %}<details><summary>{{ q[0] }}</summary><div class="answer"><p>{{ q[1] }}</p></div></details>{% endfor %}
       </div>
 
+      {% if s.slug == "chuna" %}
+      <h2>진료 전에 더 알아보기</h2>
+      <ul>
+        <li><a class="link-arrow" href="/guide/ochang-msk-chuna/assessment">어떤 병력과 검사 결과를 알려야 하나요?</a></li>
+        <li><a class="link-arrow" href="/guide/ochang-msk-chuna/care">치료를 결정하기 전에 어떤 설명을 들어야 하나요?</a></li>
+        <li><a class="link-arrow" href="/services/accident">교통사고 후 첫 진료는 어떻게 준비하나요?</a></li>
+      </ul>
+      {% endif %}
       {% if related_conditions %}
       <h2>관련 질환 정보</h2>
       <div class="tag-list">
