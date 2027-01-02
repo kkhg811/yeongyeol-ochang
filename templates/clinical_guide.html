@@ -31,7 +31,7 @@
         <h2>오늘 오창에서 첫 진료를 받으시려면</h2>
         <p>전화로 방문하실 시간과 초진 여부를 알려주세요. 보험사에서 받은 대인사고 접수번호와 담당자 연락처가 있으면 데스크에 보여주세요. 번호가 아직 없다면 접수 진행 상황과 비용 처리 방법을 먼저 확인해 드립니다.</p>
         <p>오창읍 2산단로 132, 정희석 내과와 베스킨라빈스가 있는 부민빌딩 3층입니다. 전용 주차장으로 오실 때는 내비게이션에 ‘주성리 617’을 검색하세요.</p>
-        <div class="clinical-heading-links"><a href="/guide/ochang-other-accident-care/daily">자동차보험 접수와 비용 확인</a><a href="#traffic-doctors">담당 의료진 확인</a><a href="/location">주차장 입구와 약도</a><a href="tel:{{ traffic_clinic.phone_tel }}">초진 접수 문의 {{ traffic_clinic.phone }}</a></div>
+        <div class="clinical-heading-links"><a href="/guide/ochang-other-accident-care/daily">자동차보험 접수와 비용 확인</a><a href="/services/physical-therapy">물리치료 전 확인 사항</a><a href="#traffic-doctors">담당 의료진 확인</a><a href="/location">주차장 입구와 약도</a><a href="tel:{{ traffic_clinic.phone_tel }}">초진 접수 문의 {{ traffic_clinic.phone }}</a></div>
       </section>
       {% include "partials/traffic_accident_care.html" %}
       {% for section in profile.reading_sections %}<section class="clinical-section"><h2>{{ section.heading }}</h2><p>{{ section.text }}</p></section>{% endfor %}

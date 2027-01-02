@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ s.page_title }}{% endblock %}
+{% block description %}{{ s.lead }}{% endblock %}
+{% block og_image %}{{ s.image }}{% endblock %}
+{% block keywords %}오창 물리치료 한의원, 청주 오창 한방 물리치료, 온열 수치료, {{ site.name }}{% endblock %}
+{% block head %}
+<meta property="og:image:alt" content="{{ s.image_alt }}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1200">
+<link rel="stylesheet" href="/css/physical-therapy.css">
+{% endblock %}
+{% block content %}
+<div class="pt-guide">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>/</span><a href="/services/">진료과목</a><span>/</span><span aria-current="page">물리치료</span></nav>
+      <div class="hero-split">
+        <div>
+          <p class="pt-kicker">{{ site.name }} &nbsp;·&nbsp; 한방 물리치료</p>
+          <h1>오창 물리치료 한의원 <br><span>온열 수치료 안내</span></h1>
+          <p class="lead">목을 돌릴 때 뻣뻣하거나 오래 앉았다 일어날 때 허리가 아프신가요? 연결한의원 청주오창에서는 통증이 생긴 경위와 불편한 동작을 살피고, 온열 수치료가 적합한지 진찰 후 안내합니다.</p>
+          <div class="btn-group">
+            <a class="btn btn-jade" href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a>
+            <a class="btn btn-outline" href="tel:{{ site.phone_tel }}">전화 문의 {{ site.phone }}</a>
+          </div>
+        </div>
+        <figure>
+          <img src="/{{ s.image }}" alt="{{ s.image_alt }}" width="1600" height="1200" fetchpriority="high">
+          <figcaption>청주 오창읍 부민빌딩 3층 &nbsp;·&nbsp; 원내 수치료 공간</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <nav class="pt-nav" aria-label="물리치료 안내 목차">
+    <div class="container"><a href="#method">온열 수치료</a><a href="#before">치료 전 점검</a><a href="#after">치료 후 변화</a><a href="#questions">자주 묻는 질문</a><a href="#visit">방문 안내</a></div>
+  </nav>
+  <div class="container detail-layout">
+    <article class="prose">
+      <h2 id="method">온열 수치료는 어떻게 받나요?</h2>
+      <p>원내 수치료 공간에는 누워서 이용하는 온열 수치료 베드가 있습니다. 따뜻한 자극은 뭉친 근육을 이완하고 일시적으로 통증을 덜어 주는 데 도움이 될 수 있습니다. 같은 부위가 아파도 피부 상태와 온도 감각에 따라 온열 자극을 피해야 할 수 있습니다.</p>
+      <dl class="pt-flow">
+        <div><dt>진찰할 때</dt><dd>통증이 처음 생긴 날과 불편한 동작을 알려주세요. 팔이나 다리까지 저리다면 어디까지 이어지는지도 말씀해 주세요.</dd></div>
+        <div><dt>베드에 누울 때</dt><dd>똑바로 눕기 어렵거나 특정 자세에서 더 아프면 먼저 알려주세요. 편하게 누울 수 있는지 확인한 뒤 진행합니다.</dd></div>
+        <div><dt>치료를 받는 중</dt><dd>뜨겁거나 따갑거나 통증이 심해지면 참지 말고 바로 중단을 요청하세요.</dd></div>
+      </dl>
+      <h2 id="before">온열치료 전에 꼭 알려주세요</h2>
+      <p>해당하는 항목이 있으면 치료를 시작하기 전에 의료진에게 말씀해 주세요. 특히 감각이 둔한 부위는 뜨거워져도 바로 알아차리기 어렵습니다.</p>
+      <fieldset class="pt-check">
+        <legend class="sr-only">치료 전 확인 목록</legend>
+        {% for item in s.who %}
+        <label><input type="checkbox" autocomplete="off"><span>{{ item }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <p class="pt-note">진료 때 말씀하실 내용을 정리하는 용도입니다. 선택 내용은 저장하거나 전송하지 않습니다.</p>
+      <h2 id="after">다음 진료에서는 같은 동작을 기준으로 비교하세요</h2>
+      <p>치료 전부터 불편했던 일상 동작 하나를 골라 보세요. 일부러 통증을 유발할 필요는 없습니다. 평소처럼 생활하다 느낀 변화와 그 변화가 얼마나 이어졌는지 알려주시면 됩니다.</p>
+      <dl class="pt-examples">
+        <div><dt>목</dt><dd>옆자리 사람을 보려고 고개를 돌릴 때 어느 쪽이 더 불편했나요?</dd></div>
+        <div><dt>어깨</dt><dd>외투를 입을 때 팔을 소매에 넣는 동작이 어제와 어떻게 달랐나요?</dd></div>
+        <div><dt>허리</dt><dd>식사 후 의자에서 일어날 때 바로 허리를 펼 수 있었나요? 뻐근함은 언제 다시 느껴졌나요?</dd></div>
+      </dl>
+      <p class="pt-warning">허리 통증과 함께 양쪽 다리에 새로 힘이 빠지거나, 회음부 감각이 둔해지거나, 소변·대변 조절에 변화가 생기면 즉시 응급실에서 진료받으세요.</p>
+      <h2 id="questions">물리치료에 대해 자주 묻는 질문</h2>
+      <div class="faq">
+        {% for question, answer in s.faq %}
+        <details><summary>{{ question }}</summary><div class="answer">{{ answer }}</div></details>
+        {% endfor %}
+      </div>
+      <h2>함께 확인할 진료 안내</h2>
+      <div class="pt-more"><a href="/services/chuna">추나요법 진료 과정과 보험 안내</a><a href="/services/accident">교통사고 후 진료 준비</a><a href="/guide/ochang-accident-visit">자동차보험 접수 방법</a></div>
+      <details class="pt-sources">
+        <summary>환자 안전 안내 참고 자료</summary>
+        {% for label, name, url in s.references %}
+        <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ label }} · {{ name }}</a>
+        {% endfor %}
+      </details>
+    </article>
+    <aside class="sidebar" id="visit" aria-label="방문 안내">
+      <section class="side-card">
+        <h2>진료시간</h2>
+        {% for h in site.hours %}<div class="pt-hours"><strong>{{ h.label }}</strong><span>{{ h.time }}</span><small>{{ h.sub }}</small></div>{% endfor %}
+        <p>당일 접수와 치료 가능 시간은 방문 전 전화로 확인해 주세요.</p>
+        <a class="btn btn-jade" href="tel:{{ site.phone_tel }}">전화 {{ site.phone }}</a>
+      </section>
+      <section class="side-card">
+        <h2>찾아오시는 길</h2>
+        <p>{{ site.address }}</p>
+        <p>전용 주차장은 내비게이션에 ‘주성리 617’을 입력하세요.</p>
+        <a class="btn btn-outline" href="/location">약도와 주차 안내</a>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

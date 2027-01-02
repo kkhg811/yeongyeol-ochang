@@ -150,7 +150,7 @@ def search_index():
             "type": "진료 안내", "keywords": "오창 한의원 진료시간 의료진 위치 주차"}]
     for service in SERVICE_PAGES:
         slug = service["slug"]
-        path = "services/" + slug + ("" if slug in ("chuna", "accident", "cupping") else ".html")
+        path = "services/" + slug + ("" if slug in ("chuna", "accident", "cupping", "physical-therapy") else ".html")
         keywords = " ".join([service["short"], *service["who"], service.get("search_terms", "")]).strip()
         idx.append({"title": service["name"], "url": path, "type": "진료 안내", "keywords": keywords})
     idx.append({"title": "오창 안면마비 한의원 | 구안와사 맞춤한약 진료",
@@ -239,7 +239,8 @@ PAGE_META = {}
 # Only these visit and service pages changed. Keep unrelated catalog dates intact.
 VISIT_LINKS_UPDATED = "2027-01-02"
 VISIT_LINK_PAGES = {"index.html", "guide/ochang-clinic.html", "services/index.html",
-                    "services/chuna.html", "services/accident.html", "services/cupping.html"}
+                    "services/chuna.html", "services/accident.html", "services/cupping.html",
+                    "services/physical-therapy.html"}
 
 
 def render(template, out_path, **ctx):
@@ -276,6 +277,12 @@ def render(template, out_path, **ctx):
     })
     if out_path in VISIT_LINK_PAGES:
         page_schema["dateModified"] = ctx["last_modified"]
+    if out_path == "services/physical-therapy.html":
+        therapy = ctx["s"]
+        page_schema["primaryImageOfPage"] = {"@type": "ImageObject", "url": SITE["url"] + "/" + therapy["image"],
+                                              "caption": therapy["image_alt"]}
+        page_schema["about"] = {"@type": "Service", "name": therapy["name"], "url": base["canonical"],
+                                "provider": {"@id": SITE["url"] + "/#clinic"}}
     if out_path == "index.html":
         page_schema["mainEntity"] = {"@id": SITE["url"] + "/#clinic"}
     base["jsonld"] = json.dumps(schemas, ensure_ascii=False, indent=1)
@@ -419,7 +426,7 @@ def main():
                   "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}
         rel = [COND[x] for x in s.get("related", []) if x in COND]
         render(s.get("template", "service.html"), "services/%s.html" % s["slug"], s=s, related_conditions=rel,
-               sitemap_images=[s["image"]] if s["slug"] == "cupping" else [],
+               sitemap_images=[s["image"]] if s["slug"] in ("cupping", "physical-therapy") else [],
                jsonld=jsonld("services/%s.html" % s["slug"], faq_ld))
 
     render("conditions_index.html", "conditions/index.html", categories=cats)

@@ -1,0 +1,61 @@
+/* Scoped styles for the physical therapy service page. */
+.pt-guide { background: var(--white); }
+.pt-guide [id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.pt-guide .page-hero { background: linear-gradient(112deg, var(--paper), var(--jadetint)); padding-block: 2rem 3rem; }
+.pt-guide .pt-kicker { font-size: .9375rem; font-weight: 650; color: var(--jade); margin: 0 0 1rem; }
+.pt-guide h1 { font-size: clamp(1.7rem, 3.4vw, 2.8rem); letter-spacing: -.04em; text-wrap: balance; }
+.pt-guide h1 span { color:var(--jadedeep); font-family:var(--font-display); font-weight:700; }
+.pt-guide .lead { max-width: 31em; font-size: clamp(1rem, 1.34vw, 1.15rem); line-height: 1.8; color: var(--ink); }
+.pt-guide .btn-group { margin-top: 1.65rem; }
+.pt-guide .btn { white-space:normal; min-height: 2.875rem; font-size:1rem; }
+.pt-guide figure { margin:0; }
+.pt-guide figcaption { text-align:right; font-size:.875rem; color:#4b5950; margin-top:.55rem; }
+.pt-nav { background: var(--jadedeep); color: white; }
+.pt-nav .container { display:flex; align-items:center; flex-wrap:wrap; column-gap:clamp(1rem,4vw,3.5rem); padding-block:.375rem; }
+.pt-nav a { font-size:1rem; font-weight:600; padding-block:.75rem; }
+.pt-guide a:not(.btn):hover { text-decoration:underline; text-underline-offset:.28em; }
+.pt-guide :focus-visible { outline:3px solid var(--brickdeep); outline-offset:3px; }
+.pt-nav :focus-visible { outline-color:#fff; }
+.pt-guide .detail-layout { padding-block:clamp(2.25rem,5vw,4rem); }
+.pt-guide .prose { min-width:0; }
+.pt-guide .prose p, .pt-guide .answer, .pt-guide .side-card p, .pt-guide .faq summary { font-size:1rem; line-height:1.8; }
+.pt-guide .prose h2 { color:var(--jadedeep); font-size:clamp(1.3rem,2vw,1.62rem); letter-spacing:-.025em; }
+.pt-guide dl { margin:1.5rem 0; }
+.pt-guide dl div { display:grid; grid-template-columns:8.8rem 1fr; gap:.75rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+.pt-guide .pt-examples div { grid-template-columns:4rem 1fr; }
+.pt-guide dl div:first-child { border-top:2px solid var(--jade); }
+.pt-guide dt { color:var(--jade); font-weight:700; }
+.pt-guide dd { margin:0; }
+.pt-check { min-width:0; margin:1.25rem 0 .5rem; padding:.6rem 1.4rem; border:none; background:var(--jadetint); border-radius:var(--radius); }
+.pt-check label { display:flex; align-items:flex-start; gap:.8rem; padding:.8rem 0; cursor:pointer; }
+.pt-check label + label { border-top:1px solid var(--line); }
+.pt-check input { margin:.19rem 0 0; flex:none; width:1.2rem; height:1.2rem; accent-color:var(--jade); }
+.pt-guide .prose .pt-note { font-size:.875rem; color:var(--inkfade); }
+.pt-guide .prose .pt-warning { padding:.85rem 1.15rem; border-left:3px solid var(--brick); background:#fbf4ef; color:var(--brickdeep); }
+.pt-guide .side-card h2 { font-size:1.2rem; color:var(--jadedeep); margin-bottom:.75rem; }
+.pt-hours { display:grid; grid-template-columns:1fr auto; gap:.2rem; border-bottom:1px solid var(--line); padding-block:.75rem; margin-bottom:.8rem; }
+.pt-hours small { grid-column:1/-1; color:var(--inkfade); font-size:.9rem; }
+.pt-more, .pt-sources[open] { display:grid; gap:.75rem; }
+.pt-more a, .pt-sources a { color:var(--jade); text-decoration:underline; text-underline-offset:.25em; }
+.pt-sources { margin-top:2rem; font-size:.9rem; }
+.pt-sources summary { color:var(--inkfade); cursor:pointer; padding-block:.5rem; }
+@media(max-width:860px) {
+  .pt-guide .hero-split { gap:1.8rem; }
+  .pt-guide .page-hero { padding-block:1.4rem 1.75rem; }
+  .pt-guide .hero-split img { max-height:22rem; object-position:50% 66%; }
+  .pt-nav a { font-size:.9375rem; padding-block:.58rem; }
+}
+@media(max-width:560px) {
+  .pt-guide .btn-group { gap:.6rem; }
+  .pt-guide .btn { padding-inline:.75rem; }
+  .pt-guide .pt-flow div { grid-template-columns:1fr; gap:.3rem; }
+  .pt-guide .pt-examples div { grid-template-columns:2.6rem 1fr; }
+  .pt-check { padding-inline:1rem; }
+  .pt-guide .side-card { padding:1.1rem; }
+}
+@media print {
+  .pt-nav, .pt-guide .btn, .pt-guide .btn-group { display:none; }
+  .pt-guide .detail-layout { display:block; }
+  .pt-guide .sidebar { position:static; }
+  .pt-guide .pt-check, .pt-guide .side-card { break-inside:avoid; }
+}

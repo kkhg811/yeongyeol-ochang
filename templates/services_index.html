@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}진료과목 | {{ site.name }}{% endblock %}
-{% block description %}녹용 2배 공진단, 한방 다이어트, 추나·통증치료, 부항요법, 교통사고 후유증, 성장보약, 체질개선, 산후보약 — 연결한의원 청주오창의 진료 안내입니다.{% endblock %}
+{% block description %}녹용 2배 공진단, 한방 다이어트, 추나·통증치료, 한방 물리치료, 부항요법, 교통사고 후유증, 성장보약, 체질개선, 산후보약 — 연결한의원 청주오창의 진료 안내입니다.{% endblock %}
 {% block content %}
 <section class="page-hero">
   <div class="container">
@@ -14,7 +14,7 @@
   <div class="container">
     <div class="grid-3" data-reveal>
       {% for s in service_pages %}
-      <a class="tile with-image" href="{{ '/services/' ~ s.slug if s.slug in ('chuna', 'accident', 'cupping') else root ~ 'services/' ~ s.slug ~ '.html' }}">
+      <a class="tile with-image" href="{{ '/services/' ~ s.slug if s.slug in ('chuna', 'accident', 'cupping', 'physical-therapy') else root ~ 'services/' ~ s.slug ~ '.html' }}">
         <div class="tile-media"><img src="{{ root }}{{ s.image }}" alt="{{ s.image_alt }}" loading="lazy"></div>
         <div class="tile-body"><h3>{{ s.name }}</h3><p>{{ s.short }}</p><span class="link-arrow">자세히 보기 →</span></div>
       </a>
