@@ -21,6 +21,7 @@ from PIL import Image
 
 from site_info import SITE, NAV, DIRECTORS, FEATURED, TICKER_ROW1, TICKER_ROW2, STATS, CORE, WHO, WHY, HOME_FAQ, RECORD
 from services import SERVICES
+from physical_therapy import THERAPY
 TRAFFIC_CLINIC = json.loads((Path(__file__).parent / "src/content/traffic-accident-clinic.json").read_text())
 from columns import PRINCIPLES, PATIENT_QUESTIONS, FAQ_GROUPS
 from pain_series import load_series, schemas as pain_schemas
@@ -148,6 +149,8 @@ def visit_search_item(guide):
 def search_index():
     idx = [{"title": "연결한의원 청주오창 · 진료와 방문 준비", "url": "#ochang-guide",
             "type": "진료 안내", "keywords": "오창 한의원 진료시간 의료진 위치 주차"}]
+    idx.append({"title": THERAPY["name"], "url": "services/" + THERAPY["slug"],
+                "type": "진료 안내", "keywords": THERAPY["title"] + " 오창 한방물리치료 수치료 베드 온열치료"})
     for service in SERVICES:
         slug = service["slug"]
         path = "services/" + slug + ("" if slug in ("chuna", "accident") else ".html")
@@ -239,7 +242,7 @@ PAGE_META = {}
 # Only these visit and service pages changed. Keep unrelated catalog dates intact.
 VISIT_LINKS_UPDATED = "2027-01-02"
 VISIT_LINK_PAGES = {"index.html", "guide/ochang-clinic.html", "services/index.html",
-                    "services/chuna.html", "services/accident.html"}
+                    "services/chuna.html", "services/accident.html", "services/physical-therapy.html"}
 
 
 def render(template, out_path, **ctx):
@@ -276,6 +279,11 @@ def render(template, out_path, **ctx):
     })
     if out_path in VISIT_LINK_PAGES:
         page_schema["dateModified"] = ctx["last_modified"]
+    if out_path == "services/physical-therapy.html":
+        page_schema["primaryImageOfPage"] = {"@type": "ImageObject", "url": SITE["url"] + "/" + THERAPY["image"],
+                                              "caption": THERAPY["image_alt"]}
+        page_schema["about"] = {"@type": "Service", "name": THERAPY["name"], "url": base["canonical"],
+                                "provider": {"@id": SITE["url"] + "/#clinic"}}
     if out_path == "index.html":
         page_schema["mainEntity"] = {"@id": SITE["url"] + "/#clinic"}
     base["jsonld"] = json.dumps(schemas, ensure_ascii=False, indent=1)
@@ -403,7 +411,13 @@ def main():
         render(guide.get("template", "visit_guide.html"), guide_path, visit_guide=guide,
                last_modified=guide["updated_at"], sitemap_images=[guide["image"]],
                jsonld=json.dumps([json.loads(jsonld(guide_path))] + visit_guide_nodes(guide, SITE["url"]), ensure_ascii=False))
-    render("services_index.html", "services/index.html")
+    render("services_index.html", "services/index.html", therapy=THERAPY)
+    therapy_path = "services/" + THERAPY["slug"] + ".html"
+    therapy_faq = {"@context": "https://schema.org", "@type": "FAQPage",
+                   "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                  for q, a in THERAPY["questions"]]}
+    render("physical_therapy.html", therapy_path, therapy=THERAPY,
+           sitemap_images=[THERAPY["image"]], jsonld=jsonld(therapy_path, therapy_faq))
     for s in SERVICES:
         if s["slug"] == "accident" and CLINICAL:
             clinical = CLINICAL["profiles_by_id"]["other-accident-care"]

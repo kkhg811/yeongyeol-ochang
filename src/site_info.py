@@ -144,8 +144,8 @@ FEATURED = [
      "caption": "산모의 회복 단계에 맞춘 처방", "image": "images/illust/postpartum.webp", "href": "services/postpartum.html", "label": "산후보약"},
     {"title": "모든 치료실이 1인실, 프라이빗한 공간", "desc": "침·약침·추나·상담이 이루어지는 모든 치료실을 1인실로 운영해 다른 환자와 마주치지 않고 편하게 치료받을 수 있습니다.",
      "caption": "편하게 치료받는 프라이빗 1인 치료실", "image": "images/clinic/treatment-room-1.webp", "href": "about.html#clinic", "label": "원내 안내"},
-    {"title": "수치료기 라운지에서 치료 전후 긴장을 풉니다", "desc": "온열 수치료 베드가 준비된 라운지에서 근육의 긴장을 풀고 치료 효과를 높입니다.",
-     "caption": "치료 전후 몸을 이완하는 공간", "image": "images/clinic/hydro-bed.webp", "href": "about.html#clinic", "label": "원내 안내"},
+    {"title": "온열 수치료, 받기 전에 무엇을 확인할까요?", "desc": "수치료 베드의 온도가 불편할 때 대처하는 법과 치료 후 살펴볼 변화를 안내합니다.",
+     "caption": "온열 수치료 베드", "image": "images/clinic/hydro-bed.webp", "href": "/services/physical-therapy", "label": "물리치료"},
 ]
 
 # ── 홈: 해시태그 티커 ───────────────────────────────────────────────────────
