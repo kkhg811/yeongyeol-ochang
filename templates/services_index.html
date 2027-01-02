@@ -14,7 +14,7 @@
   <div class="container">
     <div class="grid-3" data-reveal>
       {% for s in services %}
-      <a class="tile with-image" href="{{ root }}services/{{ s.slug }}.html">
+      <a class="tile with-image" href="{{ '/services/' ~ s.slug if s.slug in ('chuna', 'accident') else root ~ 'services/' ~ s.slug ~ '.html' }}">
         <div class="tile-media"><img src="{{ root }}{{ s.image }}" alt="{{ s.image_alt }}" loading="lazy"></div>
         <div class="tile-body"><h3>{{ s.name }}</h3><p>{{ s.short }}</p><span class="link-arrow">자세히 보기 →</span></div>
       </a>

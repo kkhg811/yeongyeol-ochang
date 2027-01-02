@@ -129,7 +129,7 @@ FEATURED = [
     {"title": "같은 병명에도 치료가 달라야 하는 이유", "desc": "증상 단계와 회복력, 치료 후 반응까지 확인하는 연결한의원의 진료 원칙을 소개합니다.",
      "caption": "반응을 확인하고 다시 보정합니다", "image": "images/clinic/corridor-posters.webp", "href": "philosophy.html", "label": "연결한의원 진료철학"},
     {"title": "목·허리 통증, 원인부터 정확히 구분합니다", "desc": "촉진과 필요 시 영상자료로 불균형 지점을 확인한 뒤 개인 상태에 맞는 강도로 추나 치료를 진행합니다.",
-     "caption": "실비·건강보험 적용 추나요법", "image": "images/treat/acupuncture-4.webp", "href": "services/chuna.html", "label": "추나·통증치료"},
+     "caption": "추나요법 진료·보험 안내", "image": "images/treat/acupuncture-4.webp", "href": "/services/chuna", "label": "추나요법"},
     {"title": "쉽게 지치고 회복이 더딜 때 살펴야 할 것", "desc": "원장 상담 후 체질과 현재 상태에 맞춰 조제하는 녹용 분골 2배 공진단입니다.",
      "caption": "동의보감 제조법을 준수한 수제 공진단", "image": "images/cards/gongjindan.webp", "href": "services/gongjindan.html", "label": "녹용 2배 공진단"},
     {"title": "반복되는 식욕과 체중 정체에는 이유가 있습니다", "desc": "현재 체중뿐 아니라 식사, 수면, 활동량과 과거 약물 반응을 확인하는 한방 다이어트 진료입니다.",
@@ -174,12 +174,12 @@ STATS = [
 CORE = [
     {"title": "녹용 2배 공진단", "desc": "잦은 음주·만성피로·수험생·수술 후 체력 저하 등 상태에 맞춰 상담 후 조제하는 녹용 분골 2배 공진단", "href": "services/gongjindan.html"},
     {"title": "한방 다이어트", "desc": "한의사 원장님들이 체질 진단과 문진으로 식사·수면·복용약과 체중 변화를 직접 확인하는 한방 다이어트 · 연결 감비환", "href": "services/diet.html"},
-    {"title": "추나·통증치료", "desc": "일자목·거북목, 만성두통, 골반 틀어짐, 허리디스크, 척추관협착증 등 통증의 구조적 원인을 추나와 침·약침으로 다루는 진료", "href": "services/chuna.html"},
+    {"title": "추나요법", "desc": "목·허리 통증과 움직임을 확인하는 진료 과정과 추나 치료 전 준비할 자료, 보험 적용 시 확인할 내용을 안내합니다.", "href": "/services/chuna"},
 ]
 
 # ── 홈: 이런 분들이 찾으십니다 ─────────────────────────────────────────────
 WHO = [
-    {"text": "교통사고 후 통증이 계속되는 분", "href": "conditions/%EA%B5%90%ED%86%B5%EC%82%AC%EA%B3%A0-%ED%95%9C%EC%9D%98%EC%9B%90.html"},
+    {"text": "교통사고 후 통증이 계속되는 분", "href": "/services/accident"},
     {"text": "다이어트 정체기로 고민인 분", "href": "services/diet.html"},
     {"text": "테니스엘보가 자꾸 재발하는 분", "href": "conditions/%ED%85%8C%EB%8B%88%EC%8A%A4%EC%97%98%EB%B3%B4.html"},
     {"text": "목·허리디스크로 팔·다리가 저린 분", "href": "conditions/%ED%97%88%EB%A6%AC%EB%94%94%EC%8A%A4%ED%81%AC.html"},

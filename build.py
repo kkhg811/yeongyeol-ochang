@@ -146,8 +146,13 @@ def visit_search_item(guide):
 
 
 def search_index():
-    idx = [{"title": s["name"], "url": "services/accident" if s["slug"] == "accident" else "services/%s.html" % s["slug"], "type": "진료 안내",
-            "keywords": s["short"] + " " + " ".join(s["who"])} for s in SERVICES]
+    idx = [{"title": "연결한의원 청주오창 · 진료와 방문 준비", "url": "#ochang-guide",
+            "type": "진료 안내", "keywords": "오창 한의원 진료시간 의료진 위치 주차"}]
+    for service in SERVICES:
+        slug = service["slug"]
+        path = "services/" + slug + ("" if slug in ("chuna", "accident") else ".html")
+        keywords = " ".join([service["short"], *service["who"], service.get("search_terms", "")]).strip()
+        idx.append({"title": service["name"], "url": path, "type": "진료 안내", "keywords": keywords})
     idx.append({"title": "오창 안면마비 한의원 | 구안와사 맞춤한약 진료",
                 "url": "treatment/facial-palsy/herbal-care.html",
                 "type": "안면마비 진료",
@@ -231,7 +236,15 @@ PAGES = []
 PAGE_META = {}
 
 
+# Only these visit and service pages changed. Keep unrelated catalog dates intact.
+VISIT_LINKS_UPDATED = "2027-01-02"
+VISIT_LINK_PAGES = {"index.html", "guide/ochang-clinic.html", "services/index.html",
+                    "services/chuna.html", "services/accident.html"}
+
+
 def render(template, out_path, **ctx):
+    if out_path in VISIT_LINK_PAGES:
+        ctx["last_modified"] = max(ctx.get("last_modified") or "", VISIT_LINKS_UPDATED)
     root = "../" * out_path.count("/")
     base = dict(site=SITE, nav=NAV, services=SERVICES, conditions=CONDITIONS, columns=COLUMNS,
                 directors=DIRECTORS, directors_by_name={d["name"]: d for d in DIRECTORS},
@@ -261,6 +274,8 @@ def render(template, out_path, **ctx):
         "isPartOf": {"@id": SITE["url"] + "/#website"},
         "publisher": {"@id": SITE["url"] + "/#clinic"},
     })
+    if out_path in VISIT_LINK_PAGES:
+        page_schema["dateModified"] = ctx["last_modified"]
     if out_path == "index.html":
         page_schema["mainEntity"] = {"@id": SITE["url"] + "/#clinic"}
     base["jsonld"] = json.dumps(schemas, ensure_ascii=False, indent=1)
@@ -279,6 +294,8 @@ def render_clinical(profile, entry=None, topic=None, column=None):
     guide_links = TRAFFIC_CLINIC["guide_links"].get(urllib.parse.unquote(path), [])
     if guide_links:
         profile = {**profile, "updated_at": TRAFFIC_CLINIC["guide_revision"]}
+    if profile["id"] == "msk-chuna" or path == "services/accident":
+        profile = {**profile, "updated_at": max(profile["updated_at"], VISIT_LINKS_UPDATED)}
     all_topics = profile["topics"]
     i = topic["position"] - 1 if topic else 0
     related = [e for e in CLINICAL["columns"] if e["profile_id"] == profile["id"] and e["path"] != path][:4]
@@ -479,7 +496,7 @@ def main():
             node = ET.SubElement(urlset, "{" + sm + "}url")
             ET.SubElement(node, "{" + sm + "}loc").text = url
             images = PAGE_META[page]["images"] or series_images.get(page, [])
-            if images:
+            if images or page in VISIT_LINK_PAGES:
                 ET.SubElement(node, "{" + sm + "}lastmod").text = PAGE_META[page].get("updated_at") or (CLINICAL["config"]["updated_at"] if CLINICAL else PAIN_SERIES["updated_at"])
                 for image in images:
                     ino = ET.SubElement(node, "{" + im + "}image")
