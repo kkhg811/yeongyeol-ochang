@@ -1,0 +1,63 @@
+/* 약침 진료 안내 */
+.pharm .page-hero { padding: 32px 0 52px; }
+.pharm-intro, .pharm-row { display: grid; gap: clamp(28px, 5vw, 84px); }
+.pharm-intro { grid-template-columns: 1.1fr 1fr; align-items: center; }
+.pharm-intro img { width: 100%; height: auto; aspect-ratio: 1.46; object-fit: cover; border-radius: var(--radius); }
+.pharm .lead { color: var(--jadedeep); font-weight: 600; font-size: clamp(17px, 1.4vw, 20px); }
+.pharm-note { margin-top: 12px; }
+.pharm .btn-group { margin-top: 24px; gap: 10px; }
+.pharm .btn { min-height: 48px; font-size: 16px; }
+.pharm-nav { border-bottom: 1px solid var(--line); background: white; }
+.pharm-nav .container { display: flex; flex-wrap: wrap; gap: 0 32px; padding-block: 9px; }
+.pharm-nav a { padding: 9px 0; color: var(--jadedeep); font-weight: 650; }
+.pharm-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.pharm section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
+.pharm-row { padding-block: clamp(40px, 5vw, 72px); grid-template-columns: 1fr 2fr; }
+.pharm-row + .pharm-row { border-top: 1px solid var(--line); }
+.pharm h2 { font-size: clamp(23px, 2.15vw, 31px); line-height: 1.45; letter-spacing: -.035em; text-wrap: balance; }
+.pharm-row p:not(.eyebrow, .small) { font-size: 17px; line-height: 1.85; }
+.pharm-row .link-arrow { display: inline-block; margin-top: 16px; font-size: 15px; }
+.pharm table { border-collapse: collapse; width: 100%; margin: 24px 0; text-align: left; }
+.pharm th, .pharm td { border-bottom: 1px solid var(--line); padding: 16px 14px; vertical-align: top; }
+.pharm thead { color: var(--jadedeep); background: var(--jadetint); }
+.pharm tbody th { white-space: nowrap; color: var(--jade); }
+.pharm-check { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding-inline: 24px; margin: 20px 0 12px; }
+.pharm-check label { display: flex; align-items: flex-start; gap: 14px; padding-block: 20px; cursor: pointer; }
+.pharm-check label + label { border-top: 1px solid var(--line); }
+.pharm-check strong { display: block; color: var(--jadedeep); margin-bottom: 4px; font-size: 17px; }
+.pharm-check input { width: 21px; height: 21px; flex: none; margin: 4px 0 0; accent-color: var(--jade); cursor: pointer; }
+.pharm-alert { background: #f6ede7; color: var(--brickdeep); border-left: 3px solid var(--brick); margin-block: 20px; padding: 18px 22px; }
+.pharm-links, .pharm-refs { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
+.pharm-links { margin-top: 20px; color: var(--jade); font-weight: 600; }
+.pharm-links a, .pharm-refs a, .pharm-note a { text-decoration: underline; text-underline-offset: 4px; }
+.pharm-visit { background: var(--jadetint); }
+.pharm-hours { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 8px 14px; border-bottom: 1px solid var(--line); padding-block: 14px; }
+.pharm-hours b, .pharm-note a { color: var(--jadedeep); font-weight: 700; }
+.pharm-refs { padding-block: 26px; color: var(--inkfade); font-size: 14px; }
+@media (max-width: 860px) {
+  .pharm-intro, .pharm-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .pharm .page-hero { padding-block: 20px 24px; }
+  .pharm-intro img { aspect-ratio: 2; max-height: 310px; }
+  .pharm h2 br { display: none; }
+  .pharm h2 { text-wrap: pretty; }
+  .pharm .eyebrow { margin-bottom: 6px; }
+  .pharm-nav .container { gap: 0 18px; font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .pharm .container { padding-inline: 20px; }
+  .pharm .page-hero h1 { font-size: clamp(23px, 6.7vw, 30px); }
+  .pharm .btn { flex: 1 0 auto; padding-inline: 10px; font-size: 15px; }
+  .pharm-row p:not(.eyebrow, .small) { font-size: 16px; }
+  .pharm table, .pharm tbody, .pharm tr, .pharm td, .pharm tbody th { display: block; }
+  .pharm tr { padding: 16px; background: white; border: 1px solid var(--line); }
+  .pharm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pharm tbody tr + tr { margin-top: 12px; }
+  .pharm tbody th, .pharm td { border: 0; padding: 0; }
+  .pharm tbody th { font-size: 18px; }
+  .pharm td:last-child { color: var(--jadedeep); margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .pharm-check { padding-inline: 14px; }
+  .pharm-check label { gap: 10px; }
+  .pharm-alert { padding: 14px 16px; }
+  .pharm-hours { grid-template-columns: auto auto; justify-content: space-between; }
+  .pharm-hours span { grid-column: 1 / -1; font-size: 15px; }
+}

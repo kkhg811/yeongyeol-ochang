@@ -21,6 +21,7 @@ from PIL import Image
 
 from site_info import SITE, NAV, DIRECTORS, FEATURED, TICKER_ROW1, TICKER_ROW2, STATS, CORE, WHO, WHY, HOME_FAQ, RECORD
 from services import SERVICE_PAGES, SERVICES
+from pharmacopuncture import PHARMACO, pharmacopuncture_nodes
 TRAFFIC_CLINIC = json.loads((Path(__file__).parent / "src/content/traffic-accident-clinic.json").read_text())
 from columns import PRINCIPLES, PATIENT_QUESTIONS, FAQ_GROUPS
 from pain_series import load_series, schemas as pain_schemas
@@ -148,9 +149,10 @@ def visit_search_item(guide):
 def search_index():
     idx = [{"title": "연결한의원 청주오창 · 진료와 방문 준비", "url": "#ochang-guide",
             "type": "진료 안내", "keywords": "오창 한의원 진료시간 의료진 위치 주차"}]
-    for service in SERVICE_PAGES:
+    # Match the dedicated service before pages that mention 약침 as an adjunct.
+    for service in [PHARMACO, *SERVICE_PAGES]:
         slug = service["slug"]
-        path = "services/" + slug + ("" if slug in ("chuna", "accident", "cupping", "physical-therapy") else ".html")
+        path = "services/" + slug + ("" if slug in ("chuna", "accident", "cupping", "physical-therapy", "pharmacopuncture") else ".html")
         keywords = " ".join([service["short"], *service["who"], service.get("search_terms", "")]).strip()
         idx.append({"title": service["name"], "url": path, "type": "진료 안내", "keywords": keywords})
     idx.append({"title": "오창 안면마비 한의원 | 구안와사 맞춤한약 진료",
@@ -303,6 +305,8 @@ def render_clinical(profile, entry=None, topic=None, column=None):
         profile = {**profile, "updated_at": TRAFFIC_CLINIC["guide_revision"]}
     if profile["id"] == "msk-chuna" or path == "services/accident":
         profile = {**profile, "updated_at": max(profile["updated_at"], VISIT_LINKS_UPDATED)}
+    if profile["id"] == "msk-pharmacopuncture":
+        profile = {**profile, "updated_at": max(profile["updated_at"], PHARMACO["updated_at"])}
     all_topics = profile["topics"]
     i = topic["position"] - 1 if topic else 0
     related = [e for e in CLINICAL["columns"] if e["profile_id"] == profile["id"] and e["path"] != path][:4]
@@ -410,7 +414,12 @@ def main():
         render(guide.get("template", "visit_guide.html"), guide_path, visit_guide=guide,
                last_modified=guide["updated_at"], sitemap_images=[guide["image"]],
                jsonld=json.dumps([json.loads(jsonld(guide_path))] + visit_guide_nodes(guide, SITE["url"]), ensure_ascii=False))
-    render("services_index.html", "services/index.html", service_pages=SERVICE_PAGES)
+    render("services_index.html", "services/index.html", service_pages=[*SERVICE_PAGES, PHARMACO])
+    pharm_path = "services/" + PHARMACO["slug"] + ".html"
+    render("pharmacopuncture.html", pharm_path, care=PHARMACO,
+           last_modified=PHARMACO["updated_at"], sitemap_images=[PHARMACO["hero"]],
+           robots_policy="index, follow, max-image-preview:large",
+           jsonld=json.dumps([json.loads(jsonld(pharm_path))] + pharmacopuncture_nodes(SITE["url"]), ensure_ascii=False))
     for s in SERVICE_PAGES:
         if s["slug"] == "accident" and CLINICAL:
             clinical = CLINICAL["profiles_by_id"]["other-accident-care"]
