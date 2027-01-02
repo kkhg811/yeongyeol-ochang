@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ s.page_title }}{% endblock %}
+{% block description %}{{ s.lead }}{% endblock %}
+{% block keywords %}오창 부항 한의원, 오창 부항요법 한의원, 건부항, 습부항, 부항 자국, {{ site.name }}{% endblock %}
+{% block og_image %}{{ s.image }}{% endblock %}
+{% block head %}
+<style>
+  .cupping-hero .btn-group { margin-top: 24px; }
+  .cupping-hero figure { margin: 0; }
+  .cupping-hero figcaption { margin-top: 8px; text-align: right; }
+  .cupping-guide h2[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+  .cupping-guide .redflag h3 { margin: 0 0 6px; color: var(--brickdeep); }
+  .cupping-guide .info-table, .cupping-guide dd { margin: 0; }
+  .cupping-guide .info-table { margin-bottom: 18px; }
+  .cupping-guide .side-card h2 { font-size: 18px; color: var(--jadedeep); margin-bottom: 10px; }
+  @media (max-width: 860px) {
+    .cupping-hero .hero-split { gap: 24px; }
+    .cupping-hero img { aspect-ratio: 2 / 1; object-position: center 66%; }
+    .cupping-hero .btn-group { gap: 8px; }
+    .cupping-hero .btn { flex: 1; padding-inline: 12px; }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="page-hero cupping-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>/</span><a href="/services/">진료과목</a><span>/</span><span aria-current="page">{{ s.name }}</span></nav>
+    <div class="hero-split">
+      <div>
+        <p class="eyebrow">{{ site.name }}</p>
+        <h1>오창 부항요법 진료 안내</h1>
+        <p class="lead">부항은 컵 안의 압력을 낮춰 피부를 살짝 끌어올리는 치료입니다. 부항을 받으면 컵이 닿은 자리에 둥근 자국이 남을 수 있어요. 자국이 얼마나 오래가는지, 어떤 변화가 생기면 진료를 받아야 하는지 알아보세요.</p>
+        <div class="btn-group">
+          <a class="btn btn-jade" href="#marks">자국과 피부 관리</a>
+          <a class="btn btn-outline" href="#methods">건부항·습부항 차이</a>
+        </div>
+      </div>
+      <figure>
+        <img src="/{{ s.image }}" alt="{{ s.image_alt }}" width="1600" height="1200" fetchpriority="high">
+        <figcaption class="small muted">{{ site.name }} · 1인 치료실</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="section tight cupping-guide">
+  <div class="container detail-layout">
+    <article class="prose">
+      <h2 id="marks">부항 자국은 언제쯤 옅어지나요?</h2>
+      <p>컵이 피부를 당기면 피부 아래의 가느다란 혈관이 터져 붉은 자국이 생길 수 있습니다. 대개 <strong>1~2주에 걸쳐</strong> 서서히 옅어집니다. 자국이 오래 남거나 피부색 변화가 걱정된다면 시술한 의료진에게 문의하세요.</p>
+      <p>피부에 작은 상처가 있다면 손을 깨끗이 씻은 뒤 관리하세요. 상처를 덮은 거즈는 깨끗하고 건조하게 유지하고, 교체 시점은 의료진에게 확인하세요.</p>
+      <div class="redflag">
+        <h3>이럴 때는 바로 진료를 받으세요</h3>
+        <p>붉은 부위가 점점 넓어지거나, 통증이 심해지거나, 노란 분비물이 나오거나 열이 나면 감염 여부를 확인해야 합니다. 화상이 의심될 때도 자국이 사라질 때까지 기다리지 마세요.</p>
+      </div>
+
+      <h2 id="methods">건부항과 습부항은 어떻게 다른가요?</h2>
+      <dl class="info-table">
+        <div class="info-row">
+          <dt class="k">건부항</dt>
+          <dd class="v">피부에 침을 놓지 않고 컵의 흡입력으로 피부를 당깁니다. 피부에 둥근 자국이 남을 수 있습니다.</dd>
+        </div>
+        <div class="info-row">
+          <dt class="k">습부항</dt>
+          <dd class="v">피부를 얕게 찌른 뒤 컵으로 소량의 피를 뽑는 방식입니다. 작은 상처가 생기므로 출혈과 감염에 주의해야 합니다.</dd>
+        </div>
+      </dl>
+      <p>통증 완화에 부항이 도움이 될 수 있다는 연구가 있지만, 아직 근거는 제한적입니다. 부항을 고려한다면 통증의 원인과 피부 상태를 살펴본 뒤 본인에게 적합한지 한의사와 상의하세요.</p>
+
+      <h2>진료 전에 어떤 내용을 준비할까요?</h2>
+      <ul class="check-list">
+        {% for item in s.who %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      <p>목이나 허리가 불편해 다른 치료도 고려하고 계시다면 <a class="link-arrow" href="/services/chuna">추나요법 진료 안내</a>에서 진찰 과정과 준비할 자료를 확인하세요.</p>
+
+      <h2>부항요법에 대해 자주 묻는 질문</h2>
+      <div class="faq" data-single>
+        {% for question, answer in s.faq %}
+        <details><summary>{{ question }}</summary><div class="answer"><p>{{ answer }}</p></div></details>
+        {% endfor %}
+      </div>
+
+      <h2>참고 자료</h2>
+      <ul>
+        <li><a class="link-arrow" href="https://www.nccih.nih.gov/health/cupping" target="_blank" rel="noopener">미국 국립보완통합건강센터 · 부항의 종류와 연구 근거 ↗</a></li>
+        <li><a class="link-arrow" href="https://my.clevelandclinic.org/health/treatments/16554-cupping" target="_blank" rel="noopener">클리블랜드 클리닉 · 부항 자국과 진료가 필요한 증상 ↗</a></li>
+        <li><a class="link-arrow" href="https://www.nhs.uk/conditions/cuts-and-grazes/" target="_blank" rel="noopener">영국 국민보건서비스 · 작은 상처와 드레싱 관리 ↗</a></li>
+      </ul>
+    </article>
+    <aside class="sidebar" aria-label="진료 및 방문 안내">
+      <div class="side-card">
+        <h2>{{ site.name }}</h2>
+        <p>{{ site.address }}</p>
+        <a class="link-arrow" href="/location">오시는 길과 주차 안내 →</a>
+        <ul class="info-list">
+          {% for hours in site.hours %}<li><span>{{ hours.label }}</span><b>{{ hours.time }}<span class="sub">{{ hours.sub }}</span></b></li>{% endfor %}
+        </ul>
+        <a class="btn btn-brick" href="tel:{{ site.phone_tel }}">전화 상담 {{ site.phone }}</a>
+        <a class="btn btn-outline" href="{{ site.naver_booking }}" target="_blank" rel="noopener">네이버 예약</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

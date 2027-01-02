@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{{ therapy.title }}{% endblock %}
-{% block description %}{{ therapy.description }}{% endblock %}
-{% block og_image %}{{ therapy.image }}{% endblock %}
+{% block title %}{{ s.page_title }}{% endblock %}
+{% block description %}{{ s.lead }}{% endblock %}
+{% block og_image %}{{ s.image }}{% endblock %}
 {% block keywords %}오창 물리치료 한의원, 청주 오창 한방 물리치료, 온열 수치료, {{ site.name }}{% endblock %}
 {% block head %}
-<meta property="og:image:alt" content="{{ therapy.image_alt }}">
+<meta property="og:image:alt" content="{{ s.image_alt }}">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1200">
 <link rel="stylesheet" href="/css/physical-therapy.css">
@@ -25,7 +25,7 @@
           </div>
         </div>
         <figure>
-          <img src="/{{ therapy.image }}" alt="{{ therapy.image_alt }}" width="1600" height="1200" fetchpriority="high">
+          <img src="/{{ s.image }}" alt="{{ s.image_alt }}" width="1600" height="1200" fetchpriority="high">
           <figcaption>청주 오창읍 부민빌딩 3층 &nbsp;·&nbsp; 원내 수치료 공간</figcaption>
         </figure>
       </div>
@@ -47,7 +47,7 @@
       <p>해당하는 항목이 있으면 치료를 시작하기 전에 의료진에게 말씀해 주세요. 특히 감각이 둔한 부위는 뜨거워져도 바로 알아차리기 어렵습니다.</p>
       <fieldset class="pt-check">
         <legend class="sr-only">치료 전 확인 목록</legend>
-        {% for item in therapy.before %}
+        {% for item in s.who %}
         <label><input type="checkbox" autocomplete="off"><span>{{ item }}</span></label>
         {% endfor %}
       </fieldset>
@@ -62,7 +62,7 @@
       <p class="pt-warning">허리 통증과 함께 양쪽 다리에 새로 힘이 빠지거나, 회음부 감각이 둔해지거나, 소변·대변 조절에 변화가 생기면 즉시 응급실에서 진료받으세요.</p>
       <h2 id="questions">물리치료에 대해 자주 묻는 질문</h2>
       <div class="faq">
-        {% for question, answer in therapy.questions %}
+        {% for question, answer in s.faq %}
         <details><summary>{{ question }}</summary><div class="answer">{{ answer }}</div></details>
         {% endfor %}
       </div>
@@ -70,7 +70,7 @@
       <div class="pt-more"><a href="/services/chuna">추나요법 진료 과정과 보험 안내</a><a href="/services/accident">교통사고 후 진료 준비</a><a href="/guide/ochang-accident-visit">자동차보험 접수 방법</a></div>
       <details class="pt-sources">
         <summary>환자 안전 안내 참고 자료</summary>
-        {% for label, name, url in therapy.references %}
+        {% for label, name, url in s.references %}
         <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ label }} · {{ name }}</a>
         {% endfor %}
       </details>

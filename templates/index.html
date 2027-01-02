@@ -13,6 +13,7 @@
       <div class="hero-chips">
         <a href="/services/chuna">추나요법 진료</a>
         <a href="/services/physical-therapy">물리치료 안내</a>
+        <a href="/services/cupping">부항요법</a>
         <a href="/services/accident">교통사고 진료</a>
         <a href="/guide/ochang-accident-visit">자동차보험 접수</a>
         <a href="services/gongjindan.html">녹용 2배 공진단</a>
@@ -70,6 +71,7 @@
         <tr><th scope="row">진료·비용 상담</th><td>침·약침·추나요법·한약 진료를 안내합니다. 내 증상에 필요한 치료, 예상 비용과 보험 적용 여부는 진찰·상담 과정에서 확인하세요.<br><a class="link-arrow" href="services/index.html">진료과목 안내 →</a></td></tr>
         <tr><th scope="row">물리치료</th><td>열을 잘 느끼지 못하는 부위나 피부에 상처가 있는 곳은 진료 전에 말씀해 주세요.<br><a class="link-arrow" href="/services/physical-therapy">온열 수치료와 치료 전 확인 사항</a></td></tr>
         <tr><th scope="row">추나요법</th><td>통증이 시작된 시점과 불편한 동작을 알려주세요. 이전 검사 자료가 있다면 함께 가져오세요.<br><a class="link-arrow" href="/services/chuna">추나요법 진료 절차와 보험 안내</a></td></tr>
+        <tr><th scope="row">부항요법</th><td>부항을 받은 뒤 동그란 자국이 남았나요? 자국이 옅어지는 기간과 진료가 필요한 증상을 확인하세요.<br><a class="link-arrow" href="/services/cupping">부항 자국과 피부 관리 안내</a></td></tr>
         <tr><th scope="row">교통사고</th><td><a class="link-arrow" href="/services/accident">오창 교통사고 한의원 진료·방문 안내</a><br>대인사고 접수번호와 보험사 담당자 연락처를 준비해 주세요.<br><a class="link-arrow" href="/guide/ochang-accident-visit">대인 접수번호와 지급보증 확인</a><br><a class="link-arrow" href="/guide/ochang-other-accident-care/daily">자동차보험 적용 범위와 비용 확인</a><br><a class="link-arrow" href="/guide/ochang-accident-neck-pain">목 통증에 팔 저림이나 두통이 동반될 때</a></td></tr>
         <tr><th scope="row">진료시간</th><td>{% for h in site.hours %}{{ h.label }} {{ h.time }} · {{ h.sub }}{% if not loop.last %}<br>{% endif %}{% endfor %}<br><a class="link-arrow" href="/guide/ochang-clinic-lunch">오창 한의원 점심시간·접수 안내</a><br><a class="link-arrow" href="guide/ochang-weekend-clinic.html">주말 접수·방문 안내 →</a></td></tr>
         <tr><th scope="row">위치·주차</th><td>{{ site.address }}<br>{{ site.landmark }}<br>전용 주차장은 내비게이션에서 ‘주성리 617’을 검색하고, 진료 후 데스크에서 출차용 코인을 받아 주세요.<br><a class="link-arrow" href="location.html">위치·주차 동선 →</a></td></tr>
